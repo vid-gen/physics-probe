@@ -35,8 +35,8 @@ sup { font: .66em var(--mono); vertical-align: super }
 .author-note, .resource-row+p { margin-top: .35rem; font-size: .75rem }
 .resources { flex: none }
 .resource-row { gap: .4rem }
-.resource-row button { display: flex; align-items: center; gap: .42rem; border: 1px solid var(--hair); border-radius: 3px; font-size: .875rem; font-weight: 510; line-height: 1; padding: .68rem .85rem; opacity: 1; -webkit-text-fill-color: currentColor; cursor: default }
-.resource-row button svg { width: 1rem; height: 1rem }
+.resource-row :is(button,a) { display: flex; align-items: center; gap: .42rem; border: 1px solid var(--hair); border-radius: 3px; font-size: .875rem; font-weight: 510; line-height: 1; padding: .68rem .85rem; opacity: 1; -webkit-text-fill-color: currentColor }
+.resource-row :is(button,a) svg { width: 1rem; height: 1rem }
 .resources p { text-align: right }
 .section { padding-block: clamp(4.25rem,6.8vw,7.5rem) }
 h2 { font-size: clamp(3.2rem,5.15vw,5.3rem); letter-spacing: -.053em; line-height: .97; text-wrap: balance }
@@ -142,7 +142,7 @@ h2 em { font-weight: 600 }
 }
 @media(max-width:1050px) {
   .author-list { gap: .25rem .7rem; font-size: .94rem }
-  .resource-row button { padding: .62rem .62rem }
+  .resource-row :is(button,a) { padding: .62rem .62rem }
   .range-table tbody small { display: block; margin: .1rem 0 0 }
   .range-table thead th:nth-child(2) { width: 16% }
   .range-table thead th:nth-child(4) { width: 13% }
@@ -170,7 +170,7 @@ h2 em { font-weight: 600 }
   .author-list { font-size: .94rem; gap: .22rem .85rem }
   .affils { line-height: 1.4; font-size: .76rem; column-gap: .65rem }
   .resources { align-items: flex-start; flex-direction: column; gap: .23rem }
-  .resource-row button { padding: .6rem .9rem }
+  .resource-row :is(button,a) { padding: .6rem .9rem }
   .resource-row+p { font-size: .75rem }
   .section { padding-block: 3.5rem }
   .study-heading, .event-head, .inter-head, .obs-copy { display: block }
@@ -225,7 +225,7 @@ h2 em { font-weight: 600 }
 }
 @media(max-width:640px) {
   .resource-row { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) }
-  .resource-row button { justify-content: center; min-width: 0; padding-inline: .68rem }
+  .resource-row :is(button,a) { justify-content: center; min-width: 0; padding-inline: .68rem }
 }
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior: auto }
