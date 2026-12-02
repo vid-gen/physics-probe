@@ -34,13 +34,6 @@
   margin-bottom: clamp(1.5rem, 3.4vw, 3.15rem);
   color: var(--ink);
 }
-#study .probe-flow::before {
-  content: "";
-  position: absolute;
-  inset: -1px auto auto 0;
-  width: 3.75rem;
-  border-top: 3px solid var(--read-accent);
-}
 #study .probe-flow-results span { border-color: var(--control-edge); color: var(--ink) }
 #study .enc-controls .chart-switch { gap: .25rem; padding: 0; border: 0; background: transparent }
 #study .enc-controls button {
