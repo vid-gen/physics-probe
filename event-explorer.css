@@ -1,0 +1,290 @@
+#events .event-switch {
+  margin: 0 0 1.15rem;
+}
+#events .event-switch[hidden] { display: none }
+#events .event-switch button:focus-visible {
+  outline: 2px solid var(--read-accent);
+  outline-offset: 3px;
+}
+
+/* Keep each marker on its measured AUROC even as the connecting line changes. */
+#events .range-line::before,
+#events .range-line::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  width: .63rem;
+  height: .63rem;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity .2s;
+}
+#events .range-line::before {
+  left: var(--lo);
+  border: 2px solid var(--ink);
+  background: var(--chart-ink);
+}
+#events .range-line::after { left: var(--hi); background: var(--read-accent) }
+#events .range-line i { transition: left .3s, width .3s, background-color .2s }
+#events .range-line i::before, #events .range-line i::after { content: none }
+#events [data-event-view="collision"] .range-line i {
+  left: 0;
+  width: var(--hi);
+  background: var(--read-accent);
+}
+#events [data-event-view="non-penetration"] .range-line i {
+  left: 0;
+  width: var(--lo);
+  background: var(--ink);
+}
+#events [data-event-view="collision"] .range-line::before,
+#events [data-event-view="non-penetration"] .range-line::after { opacity: 0 }
+#events [data-event-view="collision"] :is(.metric-np, .np-val),
+#events [data-event-view="non-penetration"] :is(.metric-coll, .coll-val) { color: var(--quiet) }
+
+#events .range-table thead th:nth-child(1) { width: 20% }
+#events .range-table thead th:nth-child(2) { width: 19% }
+#events .range-table thead th:nth-child(4) { width: 14% }
+#events .range-table .metric-np { padding-right: .85rem }
+#events .range-table .metric-coll { padding-left: .85rem }
+
+#events .future-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+#future-results .future-table-unit {
+  caption-side: top;
+  padding-bottom: .6rem;
+  color: var(--quiet);
+  font: 400 .83rem/1.35 var(--axis-number);
+  text-align: left;
+}
+#events .future-table :is(th,td) {
+  padding: .8rem .55rem;
+  text-align: right;
+  border-bottom: 1px solid var(--rule);
+}
+#events .future-table tr > :first-child { padding-left: 0; text-align: left }
+#events .future-table tr > :last-child { padding-right: 0 }
+#events .future-table thead th {
+  vertical-align: bottom;
+  color: var(--quiet);
+  font: 550 .89rem/1.3 var(--body);
+}
+#events .future-table thead th:first-child { width: 28% }
+#events .future-table tbody th { font: 550 .98rem/1.35 var(--body) }
+#events .future-table small {
+  display: block;
+  margin-top: .12rem;
+  color: var(--quiet);
+  font: 400 .75rem/1.3 var(--axis-number);
+}
+#events .future-table td { font: 400 1rem/1.35 var(--axis-number); font-variant-numeric: tabular-nums }
+#events .future-table strong { color: var(--ink); font-weight: 700 }
+#events .future-finding {
+  margin: 1rem 0 0;
+  color: var(--body-copy);
+  line-height: 1.5;
+}
+
+#future-results .future-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: 1.1rem 0 1.45rem;
+}
+#future-results .future-switch button {
+  min-height: 2.65rem;
+  border: 1px solid #536176;
+  border-radius: .25rem;
+  padding: .48rem .9rem;
+  background: var(--chart-ink);
+  color: var(--body-copy);
+  font: 550 .89rem/1.3 var(--body);
+  text-align: center;
+  cursor: pointer;
+}
+#future-results .future-switch button:is(:hover,:focus-visible) { border-color: var(--read-accent) }
+#future-results .future-switch button[aria-pressed="true"] {
+  border-color: #60a9ac;
+  background: #17343d;
+  box-shadow: inset 0 -2px 0 var(--read-accent);
+  color: #fff;
+}
+#future-results .future-switch button:focus-visible {
+  outline: 2px solid var(--read-accent);
+  outline-offset: 3px;
+}
+#future-results .future-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--rule);
+}
+#future-results .future-target {
+  margin: 0;
+  color: var(--ink);
+  font: 550 clamp(1rem,1.45vw,1.23rem)/1.35 var(--body);
+}
+#future-results .future-unit {
+  color: var(--quiet);
+  font: 400 .83rem/1.3 var(--axis-number);
+}
+#future-results .future-ranking-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#future-results .future-rank {
+  display: grid;
+  grid-template-columns: minmax(9rem,22%) minmax(0,1fr) 4.2em;
+  align-items: center;
+  gap: clamp(.65rem,2vw,1.8rem);
+  min-height: 3.3rem;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+#future-results .future-model {
+  min-width: 0;
+  color: var(--ink);
+  font: 550 1rem/1.3 var(--body);
+}
+#future-results .future-model small {
+  display: block;
+  color: var(--quiet);
+  font: 400 .77rem/1.35 var(--axis-number);
+}
+#future-results .future-track {
+  display: block;
+  height: .55rem;
+  border-radius: 2px;
+  background: #394a5c;
+}
+#future-results .future-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #75b9ba;
+  transform: scaleX(var(--score));
+  transform-origin: left;
+}
+#future-results .future-value {
+  color: var(--body-copy);
+  font: 400 1rem/1.3 var(--axis-number);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+#future-results .is-best .future-bar { background: #9ae4dd }
+#future-results .is-best .future-value { color: #bcf6ef; font-weight: 700 }
+#future-results :is(.future-switch,.future-ranking,.future-table)[hidden] { display: none }
+
+@media screen and (max-width: 650px) {
+  #future-results .future-switch {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: .4rem;
+  }
+  #future-results .future-switch button { padding: .48rem .35rem }
+}
+@media screen and (max-width: 420px) {
+  #future-results .future-switch { grid-template-columns: 1fr }
+}
+@media screen and (max-width: 500px) {
+  #future-results .future-rank {
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: .4rem .65rem;
+    padding: .65rem 0;
+  }
+  #future-results .future-model small { display: inline; margin-left: .3rem }
+  #future-results .future-value { grid-area: 1 / 2 }
+  #future-results .future-track { grid-area: 2 / 1 / auto / -1 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #future-results .future-bar { transition: transform .36s cubic-bezier(.2,.7,.2,1) }
+}
+@media (forced-colors: active) {
+  #future-results .future-track { outline: 1px solid CanvasText }
+  #future-results .future-bar { forced-color-adjust: none; background: CanvasText }
+  #future-results .future-switch button[aria-pressed="true"] { outline: 2px solid Highlight }
+}
+
+/* Pair the scores and line with their model on narrow screens. */
+@media screen and (max-width: 680px) {
+  #events .range-table, #events .range-table tbody { display: block }
+  #events .range-table colgroup { display: none }
+  #events .range-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #events .range-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: .45rem .65rem;
+    border-top: 1px solid var(--rule);
+    padding: .8rem 0;
+  }
+  #events .range-table tbody tr > :is(th,td) { min-width: 0; padding: 0; border: 0 }
+  #events .range-table tbody th { grid-area: 1 / 1 / auto / -1; font-size: 1rem }
+  #events .range-table tbody small { display: inline; margin-left: .25rem }
+  #events .range-table .np-val { grid-area: 2 / 1 }
+  #events .range-table .coll-val { grid-area: 2 / 2 }
+  #events .range-table td.np-val::before { content: "Non-penetration" / "" }
+  #events .range-table td.coll-val::before { content: "Collision" / "" }
+  #events .range-table td:is(.np-val,.coll-val)::before {
+    display: block;
+    color: var(--body-copy);
+    font: 400 .78rem/1.3 var(--body);
+  }
+  #events .range-table .plot-cell { grid-area: 3 / 1 / auto / -1; margin: 0 .45rem }
+  #events .range-line { height: 1rem }
+  #events .range-table tbody tr:last-child { border-bottom: 1px solid var(--rule) }
+}
+
+/* Keep the fallback table headers aligned with their scores. */
+@media screen and (max-width: 560px) {
+  #events .future-table, #events .future-table :is(thead,tbody) { display: block }
+  #future-results .future-table-unit { display: block }
+  #events .future-table tr {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: .4rem;
+    align-items: end;
+    border-bottom: 1px solid var(--rule);
+    padding: .7rem 0;
+  }
+  #events .future-table tr > :is(td,th) {
+    padding: 0;
+    min-width: 0;
+    border: 0;
+    text-align: left;
+  }
+  #events .future-table thead th:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #events .future-table thead th { font-size: .79rem; overflow-wrap: anywhere }
+  #events .future-table tbody th { grid-column: 1 / -1 }
+  #events .future-table small { display: inline; margin-left: .3rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  #events .range-line i,
+  #events .range-line::before,
+  #events .range-line::after { transition: none }
+}
+@media print {
+  #events .event-switch { display: none }
+  #future-results :is(.future-switch,.future-ranking) { display: none }
+  #future-results .future-table[hidden] { display: table }
+}

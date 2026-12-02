@@ -1,0 +1,85 @@
+@font-face {
+  font-family: "Noto Serif";
+  src: url("assets/noto-serif-regular-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Carry the intervention background into the conclusion, then meet the footer. */
+#conclusion.section {
+  --paper: var(--archive-slate);
+  --ink: #e4eaf1;
+  --quiet: #bac7d3;
+  --read-accent: #9cdbd6;
+  --rule: #47596a;
+  background: linear-gradient(to bottom, #080914, var(--paper) 24%, var(--paper) 74%, var(--midnight));
+  border-top-color: transparent;
+  color: var(--ink);
+}
+#conclusion .story-close {
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  gap: clamp(1.5rem,2.4vw,2.5rem) clamp(2rem,6vw,6.5rem);
+  align-items: center;
+  max-width: none;
+}
+#conclusion .story-close h2 {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .68rem;
+  margin: 0;
+  padding-bottom: 1.05rem;
+  border-bottom: 1px solid var(--rule);
+  font: italic 500 clamp(1.4rem,2.25vw,2.25rem)/1.2 var(--serif);
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+#conclusion .story-close h2::before {
+  content: "";
+  height: min(1em, 2rem);
+  border-inline-start: .32rem solid #ffd058;
+}
+#conclusion .conclusion-overview p { margin: 0 }
+#conclusion .story-close .conclusion-claim strong {
+  display: block;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  font: normal 400 clamp(1.8rem,3vw,3.4rem)/1.1 "Noto Serif", Georgia, serif;
+  letter-spacing: -.047em;
+  text-wrap: pretty;
+}
+#conclusion .conclusion-claim a { color: var(--read-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .1em; }
+#conclusion .conclusion-claim a:is(:hover,:focus-visible) { text-decoration-thickness: 2px; }
+#conclusion .conclusion-overview .conclusion-synthesis {
+  max-width: 49ch;
+  margin-top: 1.3rem;
+  color: var(--quiet);
+  font: 400 1rem/1.55 var(--body);
+}
+#conclusion .conclusion-results { margin: 0 }
+#conclusion .conclusion-results > div + div {
+  margin-top: .9rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--rule);
+}
+#conclusion .conclusion-results dt { font: 650 1rem/1.4 var(--body) }
+#conclusion .conclusion-results dt a { color: var(--read-accent); text-underline-offset: .17em }
+#conclusion .conclusion-results dt a:is(:hover,:focus-visible) { text-decoration: underline }
+#conclusion .conclusion-results dd { margin: .25rem 0 0; color: var(--ink); font: 400 1rem/1.5 var(--body) }
+
+@media (max-width: 800px) {
+  #conclusion .story-close { grid-template-columns: minmax(0,1fr); gap: 1.25rem }
+  #conclusion .story-close .conclusion-claim strong { max-width: 23ch }
+}
+@media print {
+  #conclusion.section {
+    --ink: #161e2c;
+    --quiet: #414e5b;
+    --read-accent: #075b59;
+    --rule: #c3cbcd;
+    background: white;
+  }
+}

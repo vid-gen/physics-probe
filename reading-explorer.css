@@ -1,0 +1,59 @@
+/* Controls follow the ink and paper of each chapter, including the dark event chart. */
+.chart-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem;
+}
+.chart-switch[hidden] { display: none }
+.chart-switch button {
+  min-height: 2.35rem;
+  padding: .4rem .85rem;
+  border: 1px solid var(--control-edge);
+  border-radius: .45rem;
+  background: transparent;
+  color: var(--ink);
+  font: 550 .88rem/1.2 var(--body);
+  cursor: pointer;
+}
+.chart-switch button:hover:not(:disabled) { border-color: var(--read-accent) }
+.chart-switch button[aria-pressed="true"] {
+  border-color: var(--graphite);
+  background: var(--signal);
+  color: var(--graphite);
+  font-weight: 750;
+}
+.chart-switch button:focus-visible { outline: 2px solid var(--read-accent); outline-offset: 2px }
+.chart-switch button:disabled { opacity: .45; cursor: default }
+@media (pointer: coarse) {
+  .chart-switch button { min-height: 2.75rem }
+}
+
+.intro-findings li { display: block; padding: 0 }
+.intro-findings li a {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .8rem;
+  padding-block: .85rem;
+}
+.intro-findings a span { font: 600 .82rem/1.4 var(--mono) }
+.intro-findings a strong { font: 550 1rem/1.4 var(--body); color: var(--ink) }
+.intro-findings a::after { content: "↗" / ""; align-self: center; color: var(--read-accent) }
+.intro-findings li:last-child a { padding-bottom: .2rem }
+.intro-findings a:is(:hover, :focus-visible) strong { color: var(--read-accent); text-decoration: underline; text-underline-offset: .2em }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chart-switch button { transition: border-color .16s ease }
+  .probe-flow.is-tracing > li { animation: probing-step .48s ease-out backwards }
+  .probe-flow.is-tracing > li:nth-child(2) { animation-delay: .11s }
+  .probe-flow.is-tracing > li:nth-child(3) { animation-delay: .22s }
+  .probe-flow.is-tracing > li:nth-child(4) { animation-delay: .33s }
+  @keyframes probing-step {
+    from { opacity: .35; transform: translateX(-.45rem) }
+    to { opacity: 1; transform: translateX(0) }
+  }
+}
+@media print {
+  .chart-switch { display: none }
+}

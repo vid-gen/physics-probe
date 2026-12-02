@@ -183,22 +183,17 @@ html { scroll-padding-top: calc(var(--chapter-block) + .5rem) }
   translate: calc(var(--painting-guide) - 4%) 0;
 }
 .cover-authors {
-  display: grid;
-  grid-template-columns: auto minmax(0,1fr);
-  gap: clamp(1.2rem,3.4vw,4rem);
-  align-items: baseline;
   border-top: 1px solid var(--hair);
   padding-top: clamp(.6rem,1.5vh,1.25rem);
-}
-.cover-authors h2 {
-  color: var(--ark-signal);
-  font: italic 400 clamp(1.1rem,1.55vw,1.55rem)/1.25 var(--serif);
-  letter-spacing: -.035em;
 }
 .author-list { color: var(--frost); font: 550 clamp(.94rem,1.16vw,1.12rem)/1.4 var(--body) }
 .author-list sup,.affils sup { color: var(--ark-signal) }
 .affils { color: var(--mist); font-size: .83rem }
-.affils .author-note { margin: 0 0 0 clamp(1.2rem,3.6vw,4rem); color: var(--mist); font: .78rem/1.45 var(--body) }
+.affils .author-note {
+  display: inline-flex; flex-wrap: wrap; column-gap: 1rem;
+  margin: 0 0 0 clamp(0rem, 11vw - 6rem, 3.5rem);
+  color: var(--mist); font: .78rem/1.45 var(--body);
+}
 footer { border-top:1px solid var(--hair) }
 .footer-inner {
   display:grid;
@@ -259,9 +254,6 @@ footer { border-top:1px solid var(--hair) }
   .hero-dek { max-width: 56ch; font-size: 1rem }
   .cover-spread { container-type: normal; grid-template-columns: minmax(0,1fr); gap: 1.3rem; padding-bottom: 0 }
   .cover-spread > .cover-painting { --painting-limit: 36rem }
-  .cover-authors { grid-template-columns: minmax(0,1fr); gap: .5rem }
-  .cover-authors h2 { font-size: 1.18rem }
-  .affils .author-note { margin-left: 0 }
 }
 @media (max-width:720px) {
   :root[data-ark-theme="exa"] { --margin:clamp(1.15rem,5.1vw,2.25rem) }
@@ -291,7 +283,7 @@ footer { border-top:1px solid var(--hair) }
 @media print {
   .chapter-nav,.exhibit-chart,.resources,.opening { display:none!important }
   .hero { background: white; color: #101b29 }
-  .hero h1,.hero h1 em,.hero-dek,.cover-authors h2,.author-list,.affils,.author-note { color: #101b29 }
+  .hero h1,.hero h1 em,.hero-dek,.author-list,.affils,.author-note { color: #101b29 }
   .cover-layout { display: block; height: auto; min-height: 0; padding: 0 }
   .hero h1 { font-size: 2.4rem }
   .cover-spread { container-type: normal; margin-block: 1rem; break-inside: avoid }

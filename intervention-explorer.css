@@ -1,0 +1,132 @@
+.intervention-tools[hidden], .intervention-inspect[hidden],
+.native-switch[hidden], .use-scatter__points li[hidden],
+.native-metrics :is(th, td)[hidden] { display: none }
+
+.intervention-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+  margin-block: 1rem 0;
+}
+.intervention-model {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--quiet);
+  font: 550 .81rem/1.3 var(--body);
+}
+.intervention-model select {
+  min-width: 8rem;
+  max-width: 100%;
+  min-height: 2.3rem;
+  border: 1px solid var(--control-edge);
+  border-radius: .42rem;
+  padding: .3rem .55rem;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+}
+.intervention-model select:focus-visible, .edit-browse button:focus-visible {
+  outline: 2px solid var(--read-accent);
+  outline-offset: 2px;
+}
+
+.use-scatter__points { pointer-events: none }
+.edit-target {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.edit-target:focus-visible { outline: 2px solid var(--read-accent); outline-offset: 2px }
+.use-scatter__points li.edit-highlight {
+  z-index: 1;
+  outline: 2px solid var(--plot-ink);
+  outline-offset: 2px;
+}
+.intervention-inspect {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .7rem 1rem;
+  margin-top: 1.15rem;
+  padding: .65rem .8rem;
+  border-inline-start: 3px solid var(--read-accent);
+  background: var(--surface-inset);
+}
+.edit-identity { display: grid; gap: .15rem; flex: 1 1 11rem }
+.edit-identity > span, .intervention-inspect dt {
+  color: var(--quiet);
+  font: 500 .75rem/1.35 var(--body);
+}
+.edit-identity strong { color: var(--ink); font: 600 1rem/1.35 var(--body) }
+.intervention-inspect dl { display: flex; flex-wrap: wrap; gap: .8rem; margin: 0 }
+.intervention-inspect dd {
+  margin: .12rem 0 0;
+  color: var(--ink);
+  font: 500 .98rem/1.25 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.edit-browse { display: flex; gap: .25rem }
+.edit-browse button {
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--control-edge);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--read-accent);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.edit-browse button:hover { background: var(--signal); color: var(--graphite) }
+.loss-definition summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--read-accent);
+  font: 600 .86rem/1.5 var(--body);
+}
+.use-scatter__sidebar .loss-definition[open] > p { margin-top: .55rem }
+
+.native-switch { margin-bottom: 1rem }
+.native-result .native-metrics td { position: relative; padding-bottom: .78rem }
+.native-metrics td::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 .13rem .4rem;
+  height: .18rem;
+  background: var(--read-accent);
+  transform-origin: left center;
+  transform: scaleX(var(--metric-fill));
+}
+.native-metrics td:last-child::after { background: var(--quiet) }
+@media (prefers-reduced-motion: no-preference) {
+  .use-scatter__points li:not([hidden]) { animation: show-edit-point .28s ease-out both }
+  .native-metrics td::after { animation: show-native-score .36s ease-out both }
+  @keyframes show-edit-point { from { opacity: 0; scale: .75 } }
+  @keyframes show-native-score { from { transform: scaleX(0) } }
+}
+@container (max-width: 28rem) {
+  .intervention-inspect { display: grid; grid-template-columns: 1fr auto }
+  .edit-identity { grid-column: 1; grid-row: 1 }
+  .edit-browse { grid-column: 2; grid-row: 1 }
+  .intervention-inspect dl { grid-column: 1 / -1 }
+}
+@media print {
+  .intervention-tools, .intervention-inspect, .native-switch { display: none }
+  .use-scatter__points li[hidden] { display: block }
+  .use-scatter__points li.edit-highlight { outline: 0 }
+  .native-metrics :is(th, td)[hidden] { display: table-cell }
+}

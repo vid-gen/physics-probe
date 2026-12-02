@@ -1,0 +1,66 @@
+.enc-controls { margin-block: 0 clamp(.85rem, 2vw, 1.5rem) }
+.enc-stage { position: relative }
+.encoded-matrix :is(.enc-controls, .enc-insight, .enc-tooltip, tr, td, th)[hidden] { display: none !important }
+.enc-hit {
+  display: inline-grid;
+  place-items: center;
+  width: 100%;
+  min-height: var(--enc-dot);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  vertical-align: middle;
+}
+.enc-hit:focus-visible { outline: 2px solid var(--read-accent); outline-offset: -2px; border-radius: 3px }
+.enc-hit.is-inspected .enc-disk { outline: 2px solid var(--family); outline-offset: 2px }
+.enc-table .enc-target.is-inspected, .enc-table .enc-family.is-inspected { color: var(--ink); font-weight: 750 }
+.enc-tooltip {
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  max-width: min(100%, 24rem);
+  padding: .43rem .68rem;
+  border-radius: .25rem;
+  color: var(--on-graphite);
+  background: var(--graphite);
+  font: 500 .8rem/1.4 var(--body);
+  box-shadow: var(--card-shadow);
+}
+.enc-insight {
+  margin: 0;
+  max-width: 32ch;
+  padding-inline-start: 1rem;
+  border-inline-start: .22rem solid var(--read-accent);
+  color: var(--ink);
+  font: 500 clamp(1.1rem, 1.7vw, 1.5rem)/1.4 var(--serif);
+  text-wrap: pretty;
+}
+@container (min-width: 47.01rem) {
+  .enc-filtered .enc-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(13rem, .85fr);
+    align-items: center;
+    gap: clamp(2rem, 6cqi, 6rem);
+  }
+  .enc-filtered .enc-table .enc-target { height: 3.2rem; vertical-align: top }
+  .enc-filtered .enc-target span {
+    position: static;
+    width: auto;
+    display: block;
+    padding: .25rem;
+    transform: none;
+    white-space: normal;
+    line-height: 1.2;
+  }
+}
+@container (max-width: 47rem) {
+  .enc-controls .chart-switch { flex-wrap: wrap }
+  .enc-hit { height: 100% }
+  .enc-filtered .enc-table { grid-template-columns: minmax(5.4rem, 2.8fr) repeat(var(--shown-families), minmax(0, 1fr)) }
+  .enc-filtered .enc-table :is(td, .enc-target) { grid-row: var(--shown-target) }
+  .enc-filtered .enc-table .enc-family { grid-row: var(--family-row) }
+  .enc-filtered .enc-insight { margin-top: 1rem; max-width: 55ch }
+}

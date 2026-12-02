@@ -6,8 +6,9 @@
   const videos = cards.map(card => card.querySelector('video'));
   const nav = deck.querySelector('.control-deck__nav');
   const family = nav.querySelector('[data-family]');
-  const position = deck.querySelector('[data-position]');
   const announcement = deck.querySelector('[data-announcement]');
+  const trialIndex = deck.querySelector('.trial-index');
+  const choices = [...trialIndex.querySelectorAll('button')];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const holdMs = 7000;
 
@@ -70,8 +71,11 @@
       card.classList.toggle('is-active', n === index);
       card.inert = n !== index;
     });
-    const label = String(index + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
-    position.textContent = label;
+    choices.forEach(choice => {
+      const selected = choice.getAttribute('aria-controls') === active.id;
+      choice.setAttribute('aria-pressed', String(selected));
+      choice.tabIndex = selected ? 0 : -1;
+    });
     family.textContent = active.dataset.family;
     if (announce) announcement.textContent = active.getAttribute('aria-label');
     const video = videos[index];
@@ -104,6 +108,12 @@
     const button = event.target.closest('[data-step]');
     if (button) select(index + Number(button.dataset.step), true);
   });
+  trialIndex.addEventListener('click', event => {
+    const choice = event.target.closest('button');
+    if (!choice) return;
+    const next = cards.findIndex(card => card.id === choice.getAttribute('aria-controls'));
+    if (next >= 0 && next !== index) select(next, true);
+  });
   deck.addEventListener('pointerenter', event => {
     if (event.pointerType === 'touch') return;
     hovered = true;
@@ -124,10 +134,17 @@
   });
   deck.addEventListener('keydown', event => {
     if (event.target.closest('video')) return;
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const inIndex = trialIndex.contains(event.target);
+    let next;
+    if (event.key === 'ArrowLeft') next = index - 1;
+    else if (event.key === 'ArrowRight') next = index + 1;
+    else if (inIndex && event.key === 'Home') next = 0;
+    else if (inIndex && event.key === 'End') next = cards.length - 1;
+    else return;
     event.preventDefault();
     keyboardFocus = true;
-    select(index + (event.key === 'ArrowLeft' ? -1 : 1), true);
+    select(next, true);
+    if (inIndex) trialIndex.querySelector('[aria-pressed="true"]').focus({preventScroll: true});
   });
   motion.addEventListener('change', () => {
     resumeOnView = !motion.matches && !videos[index].ended;
@@ -147,6 +164,7 @@
   deck.classList.add('is-ready');
   deck.setAttribute('aria-roledescription', 'carousel');
   nav.hidden = false;
+  trialIndex.hidden = false;
   select(Math.max(0, linkedCard()));
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {

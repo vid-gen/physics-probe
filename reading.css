@@ -14,58 +14,70 @@
   font-display: swap;
 }
 
-/* The reading chapters share a quiet paper surface, a ruled label, and one data accent. */
-.section[data-ark-depth="moderate"] {
+/* Endfield signal and charcoal, with warm sand for long-form reading. */
+:root {
+  --field-paper: #e9d9af;
+  --field-light-ink: #f2f2f0;
+  --field-ink: #191919;
+  --field-signal: #fffa00;
+}
+.section[data-ark-theme="exa"] {
   --display-number: "Probe Numerals", Arial, sans-serif;
   --small-number: "Bebas Neue", "Arial Narrow", sans-serif;
   --axis-number: Arial, Helvetica, sans-serif;
-  --paper: #f7f9f8;
-  --ink: #182832;
-  --quiet: #435760;
-  --rule: #c6d2d4;
-  --read-accent: #08645f;
-  --chart-ink: #192b36;
+  --paper: var(--field-paper);
+  --panel: #fff8e5;
+  --surface-inset: #e0cca0;
+  --graphite: var(--field-ink);
+  --on-graphite: var(--field-light-ink);
+  --signal: var(--field-signal);
+  --ink: var(--graphite);
+  --quiet: #4d493e;
+  --rule: #baa982;
+  --control-edge: #75694f;
+  --read-accent: #584b0a;
+  --chart-ink: var(--graphite);
   background: var(--paper);
   color: var(--ink);
   padding-block: clamp(3.5rem, 6.2vw, 6.4rem);
 }
 
-.section[data-ark-depth="moderate"] .overline {
+.section[data-ark-depth="maximal"] .overline {
   color: var(--read-accent);
   gap: .68rem;
   font-size: .8125rem;
   letter-spacing: .09em;
 }
 
-.overline .bars {
+.section[data-ark-depth="maximal"] .overline .bars {
   width: 2.4rem;
   height: .42rem;
-  background-color: #ffd058;
+  background-color: var(--signal);
 }
 @media screen {
-  #events .bars {
+  #events .overline .bars {
     background-color: #002fa7;
   }
 }
-.section[data-ark-depth="moderate"] h2 {
+.section[data-ark-depth="maximal"] h2 {
   font: 400 clamp(2.7rem, 4.1vw, 4.45rem)/1.045 var(--serif, Georgia, serif);
   letter-spacing: -.045em;
 }
-.section[data-ark-depth="moderate"] h2 em {
+.section[data-ark-depth="maximal"] h2 em {
   color: var(--read-accent);
   font-weight: inherit;
 }
-.section[data-ark-depth="moderate"] :is(.body-intro, .event-head > p, .inter-head > p, .obs-copy > p:last-child, .native > div > p:last-child) {
+.section[data-ark-depth="maximal"] :is(.body-intro, .event-head > p, .inter-head > p, .obs-copy > p:last-child, .native > div > p:last-child) {
   color: var(--quiet);
   line-height: 1.65;
 }
-.section[data-ark-depth="moderate"] :is(.media-note, .fig-note, .effect-note) {
+.section[data-ark-depth="maximal"] :is(.media-note, .fig-note, .effect-note) {
   font: 400 .875rem/1.6 var(--body);
   color: var(--quiet);
 }
-.section[data-ark-depth="moderate"] a { color: var(--read-accent) }
-.section[data-ark-depth="moderate"] a:focus-visible { outline-color: var(--read-accent) }
-.section[data-ark-depth="moderate"] ::selection { background: #b3e8e0; color: #102c33 }
+.section[data-ark-depth="maximal"] a { color: var(--read-accent) }
+.section[data-ark-depth="maximal"] a:focus-visible { outline-color: var(--read-accent) }
+.section[data-ark-depth="maximal"] ::selection { background: var(--signal); color: var(--graphite) }
 
 #study .modality h3,
 #observations .matched h3,
@@ -78,11 +90,11 @@
   line-height: 1.14;
 }
 #study .modalities { grid-template-columns: repeat(3, minmax(0, 1fr)) }
-#study .sample { aspect-ratio: 2.15; background: #263842 }
+#study .sample { aspect-ratio: 2.15; background: var(--graphite) }
 #study .crop-mark { display: none }
 #study .modality p { font-size: 1rem; line-height: 1.57 }
 
-#observations.section { background: #f1f3ee; border-top-color: var(--rule) }
+#observations.section { background: var(--surface-inset); border-top-color: var(--rule) }
 #observations .transfer { background: #fcfdfc; border-color: var(--rule) }
 #observations .transfer::before { display: none }
 #observations .bar-track {
@@ -108,12 +120,14 @@
 }
 
 #events.section {
-  --paper: #122330;
-  --ink: #f1f3ee;
-  --quiet: #b8c9cf;
-  --rule: #3c525d;
-  --read-accent: #88dfd3;
-  --chart-ink: var(--paper);
+  --paper: var(--graphite);
+  --ink: var(--on-graphite);
+  --quiet: #c5c6bb;
+  --rule: #52544b;
+  --control-edge: #888a7e;
+  --panel: #252623;
+  --read-accent: var(--signal);
+  --chart-ink: var(--panel);
   border-block: 1px solid var(--rule);
   background: var(--paper);
   color: var(--ink);
@@ -171,9 +185,9 @@
   border-color: var(--ink);
   background: var(--chart-ink);
 }
-#events .range-line i { background: #86aaa9 }
+#events .range-line i { background: #a5a78f }
 #events .range-table .plot-cell {
-  background: repeating-linear-gradient(to right, #314954 0 1px, transparent 1px 20%);
+  background: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px 20%);
   border-right-color: var(--rule);
 }
 @media (max-width: 75rem) {
@@ -189,7 +203,7 @@
   #events .event-heading > p:last-child { margin: 0; max-width: 46ch }
 }
 
-#interventions.section { background: #f1f5f4 }
+#interventions.section { background: var(--paper) }
 #interventions .effect-grid, #interventions .native { border-color: var(--rule) }
 #interventions .effect-label { color: var(--quiet) }
 #interventions .important strong { color: var(--read-accent) }
@@ -218,7 +232,7 @@
 }
 
 @media (max-width: 640px) {
-  .section[data-ark-depth="moderate"] h2 { font-size: clamp(2.35rem, 8.4vw, 3rem) }
+  .section[data-ark-depth="maximal"] h2 { font-size: clamp(2.35rem, 8.4vw, 3rem) }
   #study .modalities { grid-template-columns: 1fr }
   #study .sample { aspect-ratio: auto }
   #study .modality h3 { font-size: 1.5rem }
@@ -245,8 +259,8 @@
 }
 
 @media print {
-  .section[data-ark-depth="moderate"] { padding-block: 1.5rem; background: white }
-  #events.section { --paper: white; --ink: #172832; --quiet: #344b52; --read-accent: #095b56 }
+  .section[data-ark-depth="maximal"] { padding-block: 1.5rem; background: white }
+  #events.section { --paper: white; --panel: white; --ink: #191919; --quiet: #50524b; --read-accent: #625908; --rule: #cdcec5 }
   #events > .shell { display: block }
   #events .event-figure { margin-top: 1rem; break-inside: avoid }
 }
@@ -281,7 +295,7 @@
 .encoded-matrix {
   --enc-dot: clamp(1.65rem, 3.2vw, 2.8rem);
   --enc-family-width: clamp(9.25rem, 12.5vw, 12.75rem);
-  --enc-ring: #a3b2b1;
+  --enc-ring: var(--control-edge);
   container-type: inline-size;
   width: 100%;
   margin: 0;
@@ -362,7 +376,7 @@
 }
 .encoded-matrix .enc-key {
   --enc-dot: 1.1em;
-  --family: #526968;
+  --family: var(--quiet);
   flex-wrap: wrap;
   gap: .25rem .45rem;
 }
@@ -461,12 +475,22 @@
 .transfer-traces path { stroke-width: 1.15; opacity: .34 }
 .transfer-means path { stroke-width: 2.5 }
 .transfer-points circle { fill: var(--series); stroke: var(--paper, #f7f9f8); stroke-width: 1.15 }
-.transfer-image { --series: #a85f32 }
-.transfer-video { --series: #247f76 }
-.transfer-generative { --series: #a94c65 }
-.transfer-world { --series: #765da1 }
-.transfer-language { --series: #937422 }
-.transfer-geometry { --series: #495e91 }
+.section[data-ark-depth="maximal"] {
+  --family-image: #a35526;
+  --family-video: #116d69;
+  --family-generative: #a03961;
+  --family-world: #715098;
+  --family-language: #796019;
+  --family-geometry: #3f5987;
+  --family-tactile: #486729;
+  --family-audio: #80437f;
+}
+.transfer-image { --series: var(--family-image) }
+.transfer-video { --series: var(--family-video) }
+.transfer-generative { --series: var(--family-generative) }
+.transfer-world { --series: var(--family-world) }
+.transfer-language { --series: var(--family-language) }
+.transfer-geometry { --series: var(--family-geometry) }
 .transfer-ticks {
   position: absolute;
   inset: 0 calc(100% + .55rem) 0 auto;
@@ -666,7 +690,7 @@
 
 /* The encoder stays frozen while a linear probe reads out individual targets. */
 .probe-flow {
-  --flow-ink: #52696d;
+  --flow-ink: var(--quiet);
   display: flex;
   align-items: center;
   width: 100%;
@@ -695,7 +719,7 @@
 }
 .probe-flow .probe-flow-results { flex: none; gap: .4em; }
 .probe-flow-results span {
-  border: 1px solid #849898;
+  border: 1px solid var(--control-edge);
   border-radius: 100px;
   padding: .23em .58em .29em;
   font-size: .92em;
@@ -749,10 +773,6 @@
   font-size: clamp(1.45rem, 2.45vw, 2.15rem);
   math-style: normal;
 }
-.trajectory-details {
-  font: 400 .75rem/1.4 var(--mono);
-  font-variant-numeric: tabular-nums;
-}
 .readout-definition { max-width: 55ch }
 .readout-definition .equation-line { margin-bottom: .65rem }
 .readout-definition .probe-intro i, .loss-definition i { font-family: var(--serif), serif }
@@ -760,13 +780,13 @@
 /* The original and changed inputs share a player so the two panes stay in sync. */
 .control-deck {
   margin-bottom: clamp(2.75rem, 5.3vw, 5.4rem);
-  background: #f9fbf7;
+  background: var(--panel);
   border: 1px solid var(--rule);
   border-radius: .45rem;
   overflow: clip;
   scroll-margin-top: 3.5rem;
 }
-.control-deck__nav, .control-deck__foot {
+.control-deck__nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -776,12 +796,6 @@
 .control-deck__nav { border-bottom: 1px solid var(--rule) }
 .control-deck__nav p {
   font: 550 clamp(.86rem, 1.1vw, 1rem)/1.3 var(--body);
-}
-.control-deck__foot {
-  color: var(--quiet);
-  font: 400 1.02rem/1.2 var(--small-number);
-  letter-spacing: .05em;
-  font-variant-numeric: tabular-nums;
 }
 .control-deck button {
   display: inline-flex;
@@ -794,11 +808,11 @@
 .control-deck__nav button {
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid #9eb0ac;
+  border: 1px solid var(--control-edge);
   border-radius: 50%;
 }
 .control-deck button:focus-visible { outline: 2px solid var(--read-accent); outline-offset: 2px }
-.control-deck__nav button:hover { color: var(--paper); background: var(--read-accent); border-color: var(--read-accent) }
+.control-deck__nav button:hover { color: var(--graphite); background: var(--signal); border-color: var(--graphite) }
 .control-deck__nav svg { width: 1.2rem; height: 1.2rem }
 .control-deck__slides { padding: clamp(.7rem, 2vw, 1.75rem) }
 .control-deck.is-ready .control-deck__slides { display: grid }
@@ -812,8 +826,6 @@
 @media (prefers-reduced-motion: reduce) {
   .control-deck.is-ready .matched.is-active { animation: none }
 }
-.control-deck__foot { justify-content: flex-end; border-top: 1px solid var(--rule); min-height: 2.75rem }
-.control-deck:not(.is-ready) .control-deck__foot { display: none }
 .control-deck [hidden] { display: none }
 .control-deck:not(.is-ready) .matched + .matched { margin-top: 2rem }
 #observations .matched {
@@ -833,17 +845,10 @@
   grid-area: film;
   padding: clamp(.65rem, 1.4vw, 1.35rem);
   background: var(--chart-ink);
-  color: #f2f6f4;
+  color: var(--on-graphite);
 }
-#observations .trajectory-pair .trajectory-labels { color: #f2f6f4; margin-bottom: .65rem }
+#observations .trajectory-pair .trajectory-labels { color: var(--on-graphite); margin-bottom: .65rem }
 #observations .control-deck video { aspect-ratio: 32 / 9; object-fit: contain; background: var(--chart-ink) }
-.trajectory-details {
-  display: flex;
-  justify-content: space-between;
-  gap: .4rem 1rem;
-  margin-top: .7rem;
-  color: #c0cfce;
-}
 #observations .shape-scores { margin-top: 1.2rem; border-top: 1px solid var(--rule); padding-top: .75rem }
 #observations p.shape-scores-title {
   margin: 0;
@@ -865,7 +870,7 @@
   letter-spacing: -.035em;
 }
 .display-angle { white-space: nowrap }
-#observations .shape-scores dl > div:nth-child(2) dd { color: #884a34 }
+#observations .shape-scores dl > div:nth-child(2) dd { color: var(--quiet) }
 #observations .shape-scores dl > div:last-child dd { color: var(--read-accent) }
 #observations .transfer-results figcaption {
   display: grid;
@@ -918,13 +923,14 @@
 }
 
 /* Paper chapters and their evidence share the same editorial rhythm. */
-.section[data-ark-depth="moderate"] {
+.section[data-ark-depth="maximal"] {
   --card-radius: clamp(.85rem, 1.5vw, 1.35rem);
   --card-inset: clamp(1rem, 2.25vw, 2.1rem);
-  --card-border: #d2dcd9;
-  --card-shadow: 0 6px 20px -14px rgba(26, 49, 49, .23);
+  --card-border: var(--rule);
+  --card-shadow: 0 6px 20px -14px rgb(25 25 20 / 20%);
+  --panel-glow: 0 0 0 2px #f3f3d9, 0 0 10px rgb(178 173 55 / 20%);
 }
-.section[data-ark-depth="moderate"] :is(.probe-heading, .event-heading) h2 {
+.section[data-ark-depth="maximal"] :is(.probe-heading, .event-heading) h2 {
   margin-top: .65rem;
   font-size: clamp(2.15rem, 3.7vw, 3.85rem);
   letter-spacing: -.043em;
@@ -936,14 +942,14 @@
   align-items: center;
   gap: clamp(1.5rem, 5vw, 5.2rem);
 }
-.section[data-ark-depth="moderate"] .probe-heading--aligned > h2 { margin: 0 }
+.section[data-ark-depth="maximal"] .probe-heading--aligned > h2 { margin: 0 }
 @media (min-width: 801px) {
   .probe-heading--aligned { align-items: start; row-gap: 1rem }
   .probe-heading--aligned > .overline { grid-column: 1 / -1 }
   .probe-heading--aligned > :is(h2, .probe-intro) { text-box: trim-start cap alphabetic }
 }
 #introduction.section {
-  background: linear-gradient(136deg, #fbfaf4, #f6f8f5 57%, #eaf1ed);
+  background: linear-gradient(136deg, var(--paper) 55%, var(--surface-inset));
 }
 .story-opening {
   display: grid;
@@ -964,7 +970,7 @@
   min-width: 0;
   border: 1px solid var(--card-border);
   border-radius: var(--card-radius);
-  background: #fdfefd;
+  background: var(--panel);
   box-shadow: var(--card-shadow);
 }
 /* The question and F1–F5 follow the manuscript's introduction. */
@@ -978,16 +984,12 @@
   text-wrap: pretty;
 }
 .intro-findings, .method-card {
-  --panel-surface: linear-gradient(145deg, #fdfefd, #f9fcfa);
+  --panel-surface: linear-gradient(145deg, var(--panel) 65%, color-mix(in srgb, var(--panel) 80%, var(--paper)));
   border-color: transparent;
   background:
     var(--panel-surface) padding-box,
-    linear-gradient(132deg, #528c87, #9fc5b9 34%, #cee3d8 55%, #619793 83%, #81b0a5) border-box;
-  box-shadow:
-    0 0 0 1px #f5fdf9,
-    0 0 0 2px rgb(91 151 143 / 34%),
-    0 0 9px 1px rgb(102 185 169 / 19%),
-    var(--card-shadow);
+    linear-gradient(132deg, var(--control-edge), #cecd8c 34%, var(--panel) 55%, #aca875 83%, var(--rule)) border-box;
+  box-shadow: var(--panel-glow), var(--card-shadow);
 }
 .intro-findings { padding: var(--card-inset) }
 .intro-findings h3 {
@@ -1006,14 +1008,13 @@
 .intro-findings li:last-child { padding-bottom: 0 }
 .intro-findings li > span { color: var(--read-accent); font: 600 .86rem/1.7 var(--mono) }
 .intro-findings li > p { margin: 0; color: var(--quiet); font: 400 .96rem/1.5 var(--body) }
-#settings.section { background: #edf3f1; border-block: 1px solid #d9e2df }
 .method-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(.7rem, 1.4vw, 1.4rem);
 }
 .method-card {
-  --panel-surface: linear-gradient(145deg, #fff, #f6f9f7);
+  --panel-surface: linear-gradient(145deg, var(--panel), var(--paper));
   padding: var(--card-inset);
 }
 .method-card h3, .finding-note h3, .prediction-note h3 {
@@ -1067,7 +1068,7 @@
 #observations .control-deck {
   border-color: var(--card-border);
   border-radius: var(--card-radius);
-  background: linear-gradient(145deg, #fff, #f7faf7 60%, #edf4ef);
+  background: var(--panel);
   box-shadow: var(--card-shadow);
 }
 #observations .trajectory-pair { border-radius: .75rem }
@@ -1075,7 +1076,7 @@
 #observations .transfer-results, #interventions .use-scatter, #interventions .native {
   padding: var(--card-inset);
 }
-#interventions .native { background: linear-gradient(120deg, #e7f1eb, #f7faf5) }
+#interventions .native { background: linear-gradient(120deg, var(--surface-inset), var(--panel)) }
 #events > .shell { display: block }
 #events .event-heading {
   display: grid;
@@ -1088,13 +1089,13 @@
 #events .event-heading > p:last-child { margin: 0; max-width: 56ch }
 #events .event-figure {
   padding: var(--card-inset);
-  border: 1px solid #3d535d;
+  border: 1px solid var(--rule);
   border-radius: var(--card-radius);
-  background: linear-gradient(128deg, #1c303d, #152733);
+  background: var(--panel);
 }
 #events .prediction-note { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 1rem 2rem }
 #events .prediction-note p { margin: 0 }
-#conclusion.section { background: #f5f6f0; border-top: 1px solid var(--card-border) }
+#conclusion.section { background: var(--paper); border-top: 1px solid var(--card-border) }
 .story-close { max-width: 58rem; margin-inline: auto }
 .story-close h2 { margin: .55rem 0 .95rem }
 .story-close p + p { margin-top: .8rem }
@@ -1104,6 +1105,29 @@
   border-top: 1px solid var(--rule);
   color: var(--read-accent);
   font-weight: 650;
+}
+
+/* The chapter rail enters the reading palette when it leaves the cover. */
+html[data-chapter]:not([data-chapter="overview"]) .chapter-nav {
+  --ark-signal: var(--field-signal);
+  --midnight: var(--field-ink);
+  --frost: var(--field-light-ink);
+  --mist: #c5c6bb;
+  --hair: #52544b;
+}
+@media screen and (min-width: 801px) and (hover: hover) and (pointer: fine) {
+  html[data-chapter]:not([data-chapter="overview"]) .chapter-nav::before {
+    background: var(--midnight);
+    border-color: var(--hair);
+  }
+  html[data-chapter]:not([data-chapter="overview"]) .chapter-nav a:not([aria-current]) i {
+    background: var(--midnight);
+    border-color: var(--mist);
+  }
+  html[data-chapter]:not([data-chapter="overview"]) .chapter-nav a[aria-current] i { outline-color: var(--mist) }
+  html[data-chapter]:not([data-chapter="overview"]) .chapter-nav a:is(:hover, :focus-visible) {
+    background: var(--hair);
+  }
 }
 
 @media screen and (max-width: 800px), screen and (hover: none), screen and (pointer: coarse) {
@@ -1131,7 +1155,7 @@
   .story-opening, .probe-heading, #events .event-heading { grid-template-columns: 1fr; gap: .8rem }
   .story-opening { gap: 1.5rem }
   .story-copy h2 { max-width: 26ch }
-  .section[data-ark-depth="moderate"] :is(.probe-heading, .event-heading) h2 { max-width: 27ch }
+  .section[data-ark-depth="maximal"] :is(.probe-heading, .event-heading) h2 { max-width: 27ch }
   .method-card { padding: 1.05rem }
   .protocol-readout .readout-definition { align-items: start; flex-direction: column; gap: .5rem }
 }
