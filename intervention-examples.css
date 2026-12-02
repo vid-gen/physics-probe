@@ -1,0 +1,60 @@
+.intervention-example {
+  margin-block: 1.5rem clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(1rem, 2vw, 1.65rem);
+  border-block: 1px solid var(--rule);
+  color: var(--ink);
+}
+.edit-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(.7rem, 1.65vw, 1.7rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.edit-flow li {
+  display: flex;
+  align-items: center;
+  gap: clamp(.45rem, 1vw, .9rem);
+  min-width: 0;
+}
+.edit-flow li:not(:last-child)::after {
+  content: "";
+  flex: 1 0 1rem;
+  height: .5rem;
+  background: var(--quiet);
+  clip-path: polygon(0 42%, 73% 42%, 73% 0, 100% 50%, 73% 100%, 73% 58%, 0 58%);
+}
+.edit-flow svg { display: block; width: clamp(2.55rem, 4vw, 4.3rem); flex: none }
+.edit-flow strong { display: block; font: 600 clamp(.96rem, 1.25vw, 1.2rem)/1.25 var(--body) }
+.edit-flow .edit-future-icon { width: clamp(5.25rem, 8.1vw, 7.25rem) }
+
+@media (min-width: 601px) and (max-width: 1060px) {
+  .edit-flow { align-items: start }
+  .edit-flow li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.4rem;
+    grid-template-rows: 4.5rem auto;
+    row-gap: .45rem;
+  }
+  .edit-flow li strong { grid-area: 2 / 1 / auto / -1 }
+  .edit-flow li:not(:last-child)::after { grid-area: 1 / 2 }
+}
+@media (max-width: 600px) {
+  .edit-flow { grid-template-columns: 1fr; gap: .4rem }
+  .edit-flow li {
+    display: grid;
+    grid-template-columns: 5.75rem 1fr;
+    gap: .35rem 1rem;
+  }
+  .edit-flow svg { justify-self: center }
+  .edit-flow li:not(:last-child)::after {
+    grid-column: 1;
+    justify-self: center;
+    width: .48rem;
+    height: .85rem;
+    clip-path: polygon(42% 0, 58% 0, 58% 68%, 100% 68%, 50% 100%, 0 68%, 42% 68%);
+  }
+  .edit-flow strong { font-size: 1rem }
+}

@@ -1,0 +1,39 @@
+/* Shared radial fill for the framed evidence panels in the paper. */
+@media screen {
+  #observations :is(.control-deck, .transfer-results, .trajectory-pair),
+  #events :is(.event-figure, .future-figure),
+  #interventions :is(.use-scatter, .native, .intervention-inspect) {
+    --glass-base: #1a2434;
+    --glass-center: 49 68 84;
+    --glass-edge: 45 65 81;
+    --glass-outline: #849fae;
+    --glass-radius: clamp(1.05rem, 1.9vw, 1.75rem);
+    border: 1.5pt solid var(--glass-outline);
+    border-radius: var(--glass-radius);
+    background: radial-gradient(ellipse farthest-corner at center,
+      rgb(var(--glass-center)) 0%,
+      rgb(var(--glass-center) / 20%) 50%,
+      rgb(var(--glass-edge) / 10%) 60%,
+      rgb(var(--glass-edge)) 100%) var(--glass-base);
+    box-shadow: inset 0 0 0 1px rgb(220 241 247 / 6%), 0 .6rem 1.8rem rgb(4 10 21 / 20%);
+  }
+
+  #observations .trajectory-pair {
+    --glass-base: #101926;
+    --glass-center: 30 49 62;
+    --glass-edge: 32 50 63;
+    --glass-outline: #7892a1;
+    --glass-radius: clamp(.85rem, 1.35vw, 1.2rem);
+  }
+  #observations .control-deck video { border-radius: clamp(.35rem, .8vw, .65rem); }
+  #observations .control-deck__nav { background: rgb(25 50 63 / 35%); }
+  #observations .trial-index { background: rgb(19 33 47 / 48%); }
+
+  #interventions .intervention-inspect {
+    --glass-base: #203040;
+    --glass-center: 53 74 87;
+    --glass-edge: 49 72 85;
+    --glass-outline: #89aab7;
+    --glass-radius: clamp(.85rem, 1.35vw, 1.2rem);
+  }
+}

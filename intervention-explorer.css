@@ -101,6 +101,7 @@
 .use-scatter__sidebar .loss-definition[open] > p { margin-top: .55rem }
 
 .native-switch { margin-bottom: 1rem }
+.native-metric-label { display: none }
 .native-result .native-metrics td { position: relative; padding-bottom: .78rem }
 .native-metrics td::after {
   content: "";
@@ -123,6 +124,56 @@
   .edit-identity { grid-column: 1; grid-row: 1 }
   .edit-browse { grid-column: 2; grid-row: 1 }
   .intervention-inspect dl { grid-column: 1 / -1 }
+}
+@media screen and (max-width: 32rem) {
+  #native-predictions .native-switch:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #native-predictions .native-switch button {
+    padding-inline: .2rem;
+    font-size: .8rem;
+  }
+  #native-predictions .native-metrics,
+  #native-predictions .native-metrics :is(caption, tbody, tbody tr) { display: block }
+  #native-predictions .native-metrics thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #native-predictions .native-metrics tbody tr {
+    padding: .7rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  #native-predictions .native-metrics tbody th {
+    display: block;
+    padding: 0 0 .3rem;
+    border: 0;
+    font-weight: 650;
+  }
+  #native-predictions .native-metrics td:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: .65rem;
+    padding: .2rem 0;
+    border: 0;
+  }
+  #native-predictions .native-metric-label {
+    display: block;
+    color: var(--quiet);
+    text-align: left;
+    font: 400 .85rem/1.4 var(--body);
+  }
+  #native-predictions .native-metrics td::after { content: none }
+}
+@media screen and (pointer: coarse) {
+  #interventions .intervention-tools :is(button, select),
+  #interventions .native-result .native-switch button { min-height: 44px }
+  #interventions .edit-browse button { width: 44px; height: 44px }
+  #interventions .edit-identity { overflow-wrap: anywhere }
 }
 @media print {
   .intervention-tools, .intervention-inspect, .native-switch { display: none }

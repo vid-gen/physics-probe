@@ -135,6 +135,11 @@
     const text = cell.textContent.trim();
     const value = parseFloat(text) / (text.endsWith('%') ? 100 : 1);
     cell.style.setProperty('--metric-fill', value);
+    const label = document.createElement('span');
+    label.className = 'native-metric-label';
+    label.setAttribute('aria-hidden', 'true');
+    label.textContent = table.tHead.rows[0].cells[cell.cellIndex].textContent;
+    cell.prepend(label);
   }
   function showNative(view) {
     for (const row of table.rows) {

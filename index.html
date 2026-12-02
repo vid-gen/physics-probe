@@ -36,16 +36,18 @@
   <link rel="stylesheet" href="opening.css?v=intro-entry-2">
   <link rel="stylesheet" href="reading.css?v=endfield-sand">
   <link rel="stylesheet" href="reading-explorer.css?v=settings-intro">
-  <link rel="stylesheet" href="matrix-explorer.css?v=endfield">
-  <link rel="stylesheet" href="transfer-explorer.css">
-  <link rel="stylesheet" href="event-explorer.css?v=future-targets">
-  <link rel="stylesheet" href="intervention-explorer.css?v=endfield">
+  <link rel="stylesheet" href="matrix-explorer.css?v=phone-layout">
+  <link rel="stylesheet" href="transfer-explorer.css?v=phone-layout">
+  <link rel="stylesheet" href="event-explorer.css?v=phone-layout">
+  <link rel="stylesheet" href="intervention-explorer.css?v=phone-layout">
   <link rel="stylesheet" href="painting.css">
   <link rel="stylesheet" href="atlas.css">
   <link rel="stylesheet" href="exa-reading.css?v=paper-findings">
   <link rel="stylesheet" href="exa-protocol.css?v=conclusion-marker">
   <link rel="stylesheet" href="exa-readouts.css?v=result-headings">
-  <link rel="stylesheet" href="exa-motion-chapters.css?v=outfit-labels">
+  <link rel="stylesheet" href="exa-motion-chapters.css?v=phone-controls">
+  <link rel="stylesheet" href="intervention-examples.css?v=mass-reference">
+  <link rel="stylesheet" href="body-panels.css">
 </head>
 <body>
   <div class="opening" aria-hidden="true">
@@ -346,7 +348,13 @@
             <colgroup><col class="enc-family-col"></colgroup>
             <thead role="rowgroup">
               <tr role="row">
-                <th scope="col" class="enc-origin" aria-label="Model family"></th>
+                <th scope="col" class="enc-origin" aria-label="Model family">
+                  <span data-enc-section="properties" aria-hidden="true">Properties</span>
+                  <span data-enc-section="states" aria-hidden="true">States</span>
+                  <span data-enc-section="dynamics" aria-hidden="true">Dynamics</span>
+                  <span data-enc-section="events" aria-hidden="true">Events</span>
+                  <span data-enc-section="prediction" aria-hidden="true">Prediction</span>
+                </th>
                 <th scope="col" role="columnheader" id="enc-mass" class="enc-target" style="--target:1"><span>Mass</span></th>
                 <th scope="col" role="columnheader" id="enc-material" class="enc-target" style="--target:2"><span>Material</span></th>
                 <th scope="col" role="columnheader" id="enc-position" class="enc-target" style="--target:3"><span>Position</span></th>
@@ -364,7 +372,13 @@
             </thead>
             <tbody role="rowgroup">
               <tr role="row" style="--family:var(--family-image);--mcol:2">
-                <th class="enc-family" scope="row" role="rowheader" id="enc-family-0"><span>Image</span></th>
+                <th class="enc-family" scope="row" role="rowheader" id="enc-family-0" aria-label="Image">
+                  <span data-enc-section="properties">Image</span>
+                  <span data-enc-section="states" aria-hidden="true">Image</span>
+                  <span data-enc-section="dynamics" aria-hidden="true">Image</span>
+                  <span data-enc-section="events" aria-hidden="true">Image</span>
+                  <span data-enc-section="prediction" aria-hidden="true">Image</span>
+                </th>
                 <td headers="enc-family-0 enc-mass" role="cell" style="--target:1"><span class="enc-disk" role="img" aria-label="Filled area about 75% of the full disk" style="--fill:86.553%"></span></td>
                 <td headers="enc-family-0 enc-material" role="cell" style="--target:2"><span class="enc-disk" role="img" aria-label="Filled area about 51% of the full disk" style="--fill:71.647%"></span></td>
                 <td headers="enc-family-0 enc-position" role="cell" style="--target:3"><span class="enc-disk" role="img" aria-label="Filled area about 97% of the full disk" style="--fill:98.640%"></span></td>
@@ -380,7 +394,13 @@
                 <td headers="enc-family-0 enc-future-rotation" role="cell" style="--target:13"><span class="enc-disk" role="img" aria-label="Filled area about 6% of the full disk" style="--fill:24.084%"></span></td>
               </tr>
               <tr role="row" style="--family:var(--family-video);--mcol:3">
-                <th class="enc-family" scope="row" role="rowheader" id="enc-family-1"><span>Video</span></th>
+                <th class="enc-family" scope="row" role="rowheader" id="enc-family-1" aria-label="Video">
+                  <span data-enc-section="properties">Video</span>
+                  <span data-enc-section="states" aria-hidden="true">Video</span>
+                  <span data-enc-section="dynamics" aria-hidden="true">Video</span>
+                  <span data-enc-section="events" aria-hidden="true">Video</span>
+                  <span data-enc-section="prediction" aria-hidden="true">Video</span>
+                </th>
                 <td headers="enc-family-1 enc-mass" role="cell" style="--target:1"><span class="enc-disk" role="img" aria-label="Filled area about 74% of the full disk" style="--fill:86.095%"></span></td>
                 <td headers="enc-family-1 enc-material" role="cell" style="--target:2"><span class="enc-disk" role="img" aria-label="Filled area about 51% of the full disk" style="--fill:71.320%"></span></td>
                 <td headers="enc-family-1 enc-position" role="cell" style="--target:3"><span class="enc-disk" role="img" aria-label="Filled area about 99% of the full disk" style="--fill:99.298%"></span></td>
@@ -396,7 +416,13 @@
                 <td headers="enc-family-1 enc-future-rotation" role="cell" style="--target:13"><span class="enc-disk" role="img" aria-label="Filled area about 85% of the full disk" style="--fill:92.303%"></span></td>
               </tr>
               <tr role="row" style="--family:var(--family-generative);--mcol:4">
-                <th class="enc-family" scope="row" role="rowheader" id="enc-family-2"><span>Generative</span></th>
+                <th class="enc-family" scope="row" role="rowheader" id="enc-family-2" aria-label="Generative">
+                  <span data-enc-section="properties">Generative</span>
+                  <span data-enc-section="states" aria-hidden="true">Generative</span>
+                  <span data-enc-section="dynamics" aria-hidden="true">Generative</span>
+                  <span data-enc-section="events" aria-hidden="true">Generative</span>
+                  <span data-enc-section="prediction" aria-hidden="true">Generative</span>
+                </th>
                 <td headers="enc-family-2 enc-mass" role="cell" style="--target:1"><span class="enc-disk" role="img" aria-label="Filled area about 67% of the full disk" style="--fill:81.822%"></span></td>
                 <td headers="enc-family-2 enc-material" role="cell" style="--target:2"><span class="enc-disk" role="img" aria-label="Filled area about 26% of the full disk" style="--fill:50.728%"></span></td>
                 <td headers="enc-family-2 enc-position" role="cell" style="--target:3"><span class="enc-disk" role="img" aria-label="Filled area about 98% of the full disk" style="--fill:99.247%"></span></td>
@@ -412,7 +438,13 @@
                 <td headers="enc-family-2 enc-future-rotation" role="cell" style="--target:13"><span class="enc-disk" role="img" aria-label="Filled area about 85% of the full disk" style="--fill:92.087%"></span></td>
               </tr>
               <tr role="row" style="--family:var(--family-world);--mcol:5">
-                <th class="enc-family" scope="row" role="rowheader" id="enc-family-3"><span>World model</span></th>
+                <th class="enc-family" scope="row" role="rowheader" id="enc-family-3" aria-label="World model">
+                  <span data-enc-section="properties">World model</span>
+                  <span data-enc-section="states" aria-hidden="true">World model</span>
+                  <span data-enc-section="dynamics" aria-hidden="true">World model</span>
+                  <span data-enc-section="events" aria-hidden="true">World model</span>
+                  <span data-enc-section="prediction" aria-hidden="true">World model</span>
+                </th>
                 <td headers="enc-family-3 enc-mass" role="cell" style="--target:1"><span class="enc-disk" role="img" aria-label="Filled area about 62% of the full disk" style="--fill:79.003%"></span></td>
                 <td headers="enc-family-3 enc-material" role="cell" style="--target:2"><span class="enc-disk" role="img" aria-label="Filled area about 31% of the full disk" style="--fill:56.125%"></span></td>
                 <td headers="enc-family-3 enc-position" role="cell" style="--target:3"><span class="enc-disk" role="img" aria-label="Filled area about 99% of the full disk" style="--fill:99.298%"></span></td>
@@ -428,7 +460,13 @@
                 <td headers="enc-family-3 enc-future-rotation" role="cell" style="--target:13"><span class="enc-disk" role="img" aria-label="Filled area about 85% of the full disk" style="--fill:91.979%"></span></td>
               </tr>
               <tr role="row" style="--family:var(--family-language);--mcol:6">
-                <th class="enc-family" scope="row" role="rowheader" id="enc-family-4"><span>Vision-language</span></th>
+                <th class="enc-family" scope="row" role="rowheader" id="enc-family-4" aria-label="Vision-language">
+                  <span data-enc-section="properties">Vision-language</span>
+                  <span data-enc-section="states" aria-hidden="true">Vision-language</span>
+                  <span data-enc-section="dynamics" aria-hidden="true">Vision-language</span>
+                  <span data-enc-section="events" aria-hidden="true">Vision-language</span>
+                  <span data-enc-section="prediction" aria-hidden="true">Vision-language</span>
+                </th>
                 <td headers="enc-family-4 enc-mass" role="cell" style="--target:1"><span class="enc-disk" role="img" aria-label="Filled area about 79% of the full disk" style="--fill:88.981%"></span></td>
                 <td headers="enc-family-4 enc-material" role="cell" style="--target:2"><span class="enc-disk" role="img" aria-label="Filled area about 64% of the full disk" style="--fill:79.750%"></span></td>
                 <td headers="enc-family-4 enc-position" role="cell" style="--target:3"><span class="enc-disk" role="img" aria-label="Filled area about 98% of the full disk" style="--fill:98.945%"></span></td>
@@ -444,7 +482,13 @@
                 <td headers="enc-family-4 enc-future-rotation" role="cell" style="--target:13"><span class="enc-disk" role="img" aria-label="Filled area about 47% of the full disk" style="--fill:68.630%"></span></td>
               </tr>
               <tr role="row" style="--family:var(--family-geometry);--mcol:7">
-                <th class="enc-family" scope="row" role="rowheader" id="enc-family-5"><span>Geometry</span></th>
+                <th class="enc-family" scope="row" role="rowheader" id="enc-family-5" aria-label="Geometry">
+                  <span data-enc-section="properties">Geometry</span>
+                  <span data-enc-section="states" aria-hidden="true">Geometry</span>
+                  <span data-enc-section="dynamics" aria-hidden="true">Geometry</span>
+                  <span data-enc-section="events" aria-hidden="true">Geometry</span>
+                  <span data-enc-section="prediction" aria-hidden="true">Geometry</span>
+                </th>
                 <td headers="enc-family-5 enc-mass" role="cell" style="--target:1"><span class="enc-disk" role="img" aria-label="Filled area about 72% of the full disk" style="--fill:85.104%"></span></td>
                 <td headers="enc-family-5 enc-material" role="cell" style="--target:2"><span class="enc-disk" role="img" aria-label="Filled area about 53% of the full disk" style="--fill:72.491%"></span></td>
                 <td headers="enc-family-5 enc-position" role="cell" style="--target:3"><span class="enc-disk" role="img" aria-label="Filled area about 98% of the full disk" style="--fill:99.079%"></span></td>
@@ -460,7 +504,9 @@
                 <td headers="enc-family-5 enc-future-rotation" role="cell" style="--target:13"><span class="enc-disk" role="img" aria-label="Filled area about 4% of the full disk" style="--fill:18.974%"></span></td>
               </tr>
               <tr role="row" style="--family:var(--family-tactile);--mcol:8">
-                <th class="enc-family" scope="row" role="rowheader" id="enc-family-6"><span>Tactile</span></th>
+                <th class="enc-family" scope="row" role="rowheader" id="enc-family-6" aria-label="Tactile">
+                  <span data-enc-section="properties">Tactile</span>
+                </th>
                 <td headers="enc-family-6 enc-mass" role="cell" style="--target:1"><span class="enc-gap" role="img" aria-label="Not tested"></span></td>
                 <td headers="enc-family-6 enc-material" role="cell" style="--target:2"><span class="enc-disk" role="img" aria-label="Filled area about 85% of the full disk" style="--fill:92.293%"></span></td>
                 <td headers="enc-family-6 enc-position" role="cell" style="--target:3"><span class="enc-gap" role="img" aria-label="Not tested"></span></td>
@@ -476,7 +522,9 @@
                 <td headers="enc-family-6 enc-future-rotation" role="cell" style="--target:13"><span class="enc-gap" role="img" aria-label="Not tested"></span></td>
               </tr>
               <tr role="row" style="--family:var(--family-audio);--mcol:9">
-                <th class="enc-family" scope="row" role="rowheader" id="enc-family-7"><span>Audio</span></th>
+                <th class="enc-family" scope="row" role="rowheader" id="enc-family-7" aria-label="Audio">
+                  <span data-enc-section="properties">Audio</span>
+                </th>
                 <td headers="enc-family-7 enc-mass" role="cell" style="--target:1"><span class="enc-gap" role="img" aria-label="Not tested"></span></td>
                 <td headers="enc-family-7 enc-material" role="cell" style="--target:2"><span class="enc-disk" role="img" aria-label="Filled area about 47% of the full disk" style="--fill:68.702%"></span></td>
                 <td headers="enc-family-7 enc-position" role="cell" style="--target:3"><span class="enc-gap" role="img" aria-label="Not tested"></span></td>
@@ -961,6 +1009,72 @@
           <h2 id="inter-title">Is Decodable <em>Information Used?</em></h2>
           <p class="probe-intro section-finding"><strong>Forecasts depend on governing parameters and speed.</strong> Position and orientation can be easy to decode and have little influence on predicted motion.</p>
         </header>
+        <figure class="intervention-example" id="feature-edit-example" aria-label="Predicting future displacement after a feature edit">
+          <ol class="edit-flow" role="list">
+            <li>
+              <svg viewBox="0 0 68 50" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 34h14M8 28h11M11 22h9" stroke="#90abae" stroke-width="1.6"/>
+                <g stroke="#b6c9dc" stroke-width="1.4">
+                  <path d="m23 19 17-8 17 8-17 9z" fill="#7095bc"/>
+                  <path d="m23 19 17 9v15l-17-9z" fill="#3a5a78"/>
+                  <path d="m40 28 17-9v15l-17 9z" fill="#567a9e"/>
+                </g>
+              </svg>
+              <strong>Video dataset</strong>
+            </li>
+            <li>
+              <svg viewBox="0 0 60 52" aria-hidden="true" focusable="false" fill="none" stroke-linejoin="round">
+                <path d="M6 13 30 3l24 10v26L30 50 6 39z" fill="#2c485b" stroke="#a5cfd8" stroke-width="1.5"/>
+                <g stroke="#cde4e9" stroke-width="1.2">
+                  <path d="m13 31 17-7 17 7-17 8z" fill="#7892aa"/>
+                  <path d="m13 25 17-7 17 7-17 8z" fill="#9eacc5"/>
+                  <path d="m13 19 17-7 17 7-17 8z" fill="#c6d8df"/>
+                </g>
+                <path d="m6 13 24 11 24-11M30 24v26" stroke="#a5cfd8" opacity=".75"/>
+              </svg>
+              <strong>Frozen model</strong>
+            </li>
+            <li>
+              <svg viewBox="0 0 64 50" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke="#a8b8cb" stroke-width="2">
+                  <path d="M6 13h25M6 24h12M6 35h29"/>
+                  <path d="M22 24h8" stroke-dasharray="2 3"/>
+                </g>
+                <g transform="rotate(35 43 23)" stroke="#ead7b8" stroke-width="1.4">
+                  <rect x="36" y="7" width="14" height="30" rx="2" fill="#af8a61"/>
+                  <path d="M36 27h14v8q0 2-2 2H38q-2 0-2-2z" fill="#e2cba7"/>
+                </g>
+              </svg>
+              <strong>Erase one cue</strong>
+            </li>
+            <li class="edit-flow-result">
+              <svg class="edit-future-icon" viewBox="0 0 120 90" role="img" aria-label="A small blue cube beside a reference weight. In its thought bubble, the same weight stands beside a larger cube." focusable="false" stroke-linecap="round" stroke-linejoin="round">
+                <defs>
+                  <g id="edit-future-cube" stroke="#bddef1" stroke-width="1.25">
+                    <path d="m0 5 10-5 10 5-10 5z" fill="#80acd2"/>
+                    <path d="m0 5 10 5v11L0 16z" fill="#42698f"/>
+                    <path d="m10 10 10-5v11l-10 5z" fill="#628ab0"/>
+                  </g>
+                  <g id="edit-reference-weight">
+                    <circle cx="10" cy="6.3" r="4.7" fill="none" stroke="#e6c88e" stroke-width="2.5"/>
+                    <path d="M4.8 11h10.4l3.7 11.1q.4 1.6-1.2 1.6H2.3q-1.6 0-1.2-1.6z" fill="#ae824e" stroke="#edcf98" stroke-width="1.45"/>
+                    <path d="m6.8 14-1.7 5.8" fill="none" stroke="#e7bc7e" stroke-width="1.25"/>
+                  </g>
+                </defs>
+                <g fill="#21394b" stroke="#b5dbe4" stroke-width="1.65">
+                  <path d="M43 51c-9 0-15-5-15-13 0-6 3-10 7-13-1-9 5-16 13-17 4-6 13-8 20-4 7-4 16-2 20 4 10-2 17 3 19 11 7 2 11 8 10 15-1 8-6 13-14 14-5 7-14 8-21 5-7 5-16 5-23 1-6 3-12 2-16-3z"/>
+                  <circle cx="28" cy="55" r="3.3"/>
+                  <circle cx="21" cy="61.5" r="1.9"/>
+                </g>
+                <use href="#edit-future-cube" transform="translate(42 10) scale(1.8)"/>
+                <use href="#edit-reference-weight" x="86" y="24"/>
+                <use href="#edit-future-cube" transform="translate(5 68.7) scale(.8)"/>
+                <use href="#edit-reference-weight" x="26" y="62"/>
+              </svg>
+              <strong>Future displacement</strong>
+            </li>
+          </ol>
+        </figure>
         <figure class="use-scatter" aria-labelledby="use-scatter-caption">
           <figcaption id="use-scatter-caption">
             <h3>Dependence of Fixed Future Readouts</h3>
@@ -1093,15 +1207,15 @@
               <button type="button" data-native-view="erasure" aria-pressed="false">Erasure</button>
               <button type="button" data-native-view="exchange" aria-pressed="false">Exchange</button>
             </div>
-            <table>
+            <table role="table">
               <caption>Future displacement · unedited R² 0.970</caption>
-              <thead>
-                <tr><th scope="col">Edited cue</th><th scope="col">Test R² after erasure</th><th scope="col">Swaps in donor’s direction</th></tr>
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader" scope="col">Edited cue</th><th role="columnheader" scope="col">Test R² after erasure</th><th role="columnheader" scope="col">Swaps in donor’s direction</th></tr>
               </thead>
-              <tbody>
-                <tr><th scope="row">Friction coefficient</th><td>0.794</td><td>100%</td></tr>
-                <tr><th scope="row">Terminal speed</th><td>0.781</td><td>100%</td></tr>
-                <tr><th scope="row">Terminal <i>y</i>-position</th><td>0.970</td><td>37.5%</td></tr>
+              <tbody role="rowgroup">
+                <tr role="row"><th role="rowheader" scope="row">Friction coefficient</th><td role="cell">0.794</td><td role="cell">100%</td></tr>
+                <tr role="row"><th role="rowheader" scope="row">Terminal speed</th><td role="cell">0.781</td><td role="cell">100%</td></tr>
+                <tr role="row"><th role="rowheader" scope="row">Terminal <i>y</i>-position</th><td role="cell">0.970</td><td role="cell">37.5%</td></tr>
               </tbody>
             </table>
           </div>
@@ -1150,12 +1264,12 @@
     </footer>
   </div>
   <script src="presentation.js?v=observation-carousel"></script>
-  <script src="observation-carousel.js?v=trial-navigation"></script>
+  <script src="observation-carousel.js?v=post-video-3000"></script>
   <script src="atlas.js"></script>
   <script src="reading-explorer.js?v=probe-flow"></script>
-  <script src="matrix-explorer.js"></script>
+  <script src="matrix-explorer.js?v=phone-layout"></script>
   <script src="transfer-explorer.js"></script>
   <script src="event-explorer.js?v=future-targets"></script>
-  <script src="intervention-explorer.js"></script>
+  <script src="intervention-explorer.js?v=phone-layout"></script>
   <script src="exa-reading.js"></script>
 </body></html>

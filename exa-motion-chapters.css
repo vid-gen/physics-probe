@@ -227,8 +227,15 @@
   #observations .transfer-field { height: 10.5rem; }
   #observations .transfer-switch button { padding-inline: .65rem; font-size: .78rem; }
   #events :is(.event-figure,.future-figure) { padding: .85rem; }
-  #events .event-switch { gap: .25rem; margin-bottom: 1rem; }
-  #events .event-switch button { padding: .45rem .28rem; min-height: 3.1rem; font-size: clamp(.66rem,2.85vw,.85rem); }
+  #events .event-switch { grid-template-columns: 1fr 1fr 1.3fr; gap: .25rem; margin-bottom: 1rem; }
+  #events .event-switch button {
+    align-content: start;
+    padding: .5rem .3rem;
+    min-height: 3.1rem;
+    font-size: .8125rem;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+  }
   #events .event-switch svg { height: 1.1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {

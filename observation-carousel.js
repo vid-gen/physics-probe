@@ -10,7 +10,7 @@
   const trialIndex = deck.querySelector('.trial-index');
   const choices = [...trialIndex.querySelectorAll('button')];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const holdMs = 7000;
+  const holdMs = 3000;
 
   let index = 0;
   let inView = !('IntersectionObserver' in window);

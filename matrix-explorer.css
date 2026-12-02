@@ -56,11 +56,127 @@
     line-height: 1.2;
   }
 }
+/* On narrow screens the same scores form five small multiples. Column labels
+   stay horizontal, and each model keeps its colour and its row within a group. */
+.encoded-matrix .enc-origin span,
+.encoded-matrix .enc-family span[aria-hidden] { display: none }
+
 @container (max-width: 47rem) {
-  .enc-controls .chart-switch { flex-wrap: wrap }
-  .enc-hit { height: 100% }
-  .enc-filtered .enc-table { grid-template-columns: minmax(5.4rem, 2.8fr) repeat(var(--shown-families), minmax(0, 1fr)) }
-  .enc-filtered .enc-table :is(td, .enc-target) { grid-row: var(--shown-target) }
-  .enc-filtered .enc-table .enc-family { grid-row: var(--family-row) }
-  .enc-filtered .enc-insight { margin-top: 1rem; max-width: 55ch }
+  #physical-readouts .enc-table {
+    --properties-row: 1;
+    --states-row: 10;
+    --dynamics-row: 17;
+    --events-row: 24;
+    --prediction-row: 31;
+    --enc-dot: clamp(1.15rem, 4.4cqi, 1.5rem);
+    display: grid;
+    grid-template-columns: minmax(4.8rem, 24%) repeat(12, minmax(0, 1fr));
+  }
+  #physical-readouts.enc-filtered .enc-table {
+    --properties-row: 1;
+    --states-row: 1;
+    --dynamics-row: 1;
+    --events-row: 1;
+    --prediction-row: 1;
+  }
+  #physical-readouts .enc-table :is(.enc-family, .enc-origin) { display: contents }
+  #physical-readouts .enc-origin span,
+  #physical-readouts .enc-table .enc-target {
+    grid-row: var(--group-row);
+    align-self: end;
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: 1.1rem .08rem .42rem;
+    font-size: clamp(.78rem, 2.8cqi, .95rem);
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  #physical-readouts .enc-target span {
+    position: static;
+    display: block;
+    width: 100%;
+    transform: none;
+    white-space: normal;
+  }
+  #physical-readouts .enc-origin span {
+    grid-column: 1;
+    color: var(--ink);
+    font-weight: 650;
+    text-align: left;
+  }
+  #physical-readouts .enc-table td,
+  #physical-readouts .enc-family span {
+    grid-row: calc(var(--group-row) + var(--mcol) - 1);
+    align-self: stretch;
+    min-height: clamp(2.2rem, 6cqi, 2.75rem);
+  }
+  #physical-readouts .enc-family span {
+    display: flex;
+    grid-column: 1;
+    align-items: center;
+    white-space: normal;
+    writing-mode: horizontal-tb;
+    text-align: left;
+    padding-inline-end: .25rem;
+    overflow-wrap: anywhere;
+    font-size: clamp(.82rem, 2.9cqi, 1rem);
+  }
+  #physical-readouts .enc-table td:has(.enc-gap):not([headers~="enc-mass"]),
+  #physical-readouts .enc-table .enc-off-group { display: none }
+  #physical-readouts .enc-hit { width: 100%; height: 100% }
+  #physical-readouts .enc-insight { margin-top: 1rem; max-width: 55ch }
+
+  #physical-readouts [data-enc-section="properties"],
+  #physical-readouts :is(#enc-mass, [headers~="enc-mass"]),
+  #physical-readouts :is(#enc-material, [headers~="enc-material"]) { --group-row: var(--properties-row) }
+  #physical-readouts :is(#enc-mass, [headers~="enc-mass"]) { grid-column: 2 / span 6 }
+  #physical-readouts :is(#enc-material, [headers~="enc-material"]) { grid-column: 8 / span 6 }
+
+  #physical-readouts [data-enc-section="states"],
+  #physical-readouts :is(#enc-position, [headers~="enc-position"]),
+  #physical-readouts :is(#enc-lateral-velocity, [headers~="enc-lateral-velocity"]),
+  #physical-readouts :is(#enc-depth-velocity, [headers~="enc-depth-velocity"]),
+  #physical-readouts :is(#enc-rotation-speed, [headers~="enc-rotation-speed"]) { --group-row: var(--states-row) }
+  #physical-readouts :is(#enc-position, [headers~="enc-position"]) { grid-column: 2 / span 3 }
+  #physical-readouts :is(#enc-lateral-velocity, [headers~="enc-lateral-velocity"]) { grid-column: 5 / span 3 }
+  #physical-readouts :is(#enc-depth-velocity, [headers~="enc-depth-velocity"]) { grid-column: 8 / span 3 }
+  #physical-readouts :is(#enc-rotation-speed, [headers~="enc-rotation-speed"]) { grid-column: 11 / span 3 }
+
+  #physical-readouts [data-enc-section="dynamics"],
+  #physical-readouts :is(#enc-friction, [headers~="enc-friction"]),
+  #physical-readouts :is(#enc-force, [headers~="enc-force"]) { --group-row: var(--dynamics-row) }
+  #physical-readouts :is(#enc-friction, [headers~="enc-friction"]) { grid-column: 2 / span 6 }
+  #physical-readouts :is(#enc-force, [headers~="enc-force"]) { grid-column: 8 / span 6 }
+
+  #physical-readouts [data-enc-section="events"],
+  #physical-readouts :is(#enc-permanence, [headers~="enc-permanence"]),
+  #physical-readouts :is(#enc-non-penetration, [headers~="enc-non-penetration"]),
+  #physical-readouts :is(#enc-collision, [headers~="enc-collision"]) { --group-row: var(--events-row) }
+  #physical-readouts :is(#enc-permanence, [headers~="enc-permanence"]) { grid-column: 2 / span 4 }
+  #physical-readouts :is(#enc-non-penetration, [headers~="enc-non-penetration"]) { grid-column: 6 / span 4 }
+  #physical-readouts :is(#enc-collision, [headers~="enc-collision"]) { grid-column: 10 / span 4 }
+
+  #physical-readouts [data-enc-section="prediction"],
+  #physical-readouts :is(#enc-future-motion, [headers~="enc-future-motion"]),
+  #physical-readouts :is(#enc-future-rotation, [headers~="enc-future-rotation"]) { --group-row: var(--prediction-row) }
+  #physical-readouts :is(#enc-future-motion, [headers~="enc-future-motion"]) { grid-column: 2 / span 6 }
+  #physical-readouts :is(#enc-future-rotation, [headers~="enc-future-rotation"]) { grid-column: 8 / span 6 }
+}
+
+@container (max-width: 22rem) {
+  #physical-readouts .enc-table {
+    grid-template-columns: minmax(4.6rem, 23%) repeat(12, minmax(0, 1fr));
+  }
+  #physical-readouts .enc-table .enc-target {
+    padding-inline: 0;
+    overflow-wrap: normal;
+  }
+  #physical-readouts .enc-family span {
+    padding-inline-end: 0;
+    overflow-wrap: normal;
+  }
+  /* Give the first event label room on the side facing the short group name. */
+  #physical-readouts #enc-permanence { margin-inline-start: -.6rem }
 }

@@ -90,7 +90,8 @@
       const amount = disk.getAttribute('aria-label');
       const percent = amount.match(/(\d+)%/);
       const level = percent ? 'Disk fill ≈ ' + percent[1] + '%' : amount;
-      button.setAttribute('aria-label', row.cells[0].textContent + ' · ' + target + ' · ' + level);
+      const family = row.cells[0].getAttribute('aria-label');
+      button.setAttribute('aria-label', family + ' · ' + target + ' · ' + level);
       disk.setAttribute('aria-hidden', 'true');
       cell.append(button);
       button.append(disk);
@@ -116,29 +117,20 @@
     for (const button of controls.querySelectorAll('[data-target-group]')) {
       button.setAttribute('aria-pressed', String(button === selected));
     }
-    let visibleCount = 0;
+    for (const label of table.querySelectorAll('[data-enc-section]')) {
+      label.classList.toggle('enc-off-group', Boolean(group && label.dataset.encSection !== selected.dataset.targetGroup));
+    }
     for (const [index, header] of headers.entries()) {
       const visible = !group || group.targets.includes(header.id);
-      if (visible) visibleCount++;
       header.hidden = !visible;
-      header.style.setProperty('--shown-target', visibleCount);
       for (const row of rows) {
-        const cell = row.cells[index + 1];
-        cell.hidden = !visible;
-        cell.style.setProperty('--shown-target', visibleCount);
+        row.cells[index + 1].hidden = !visible;
       }
     }
-    let shownFamilies = 0;
     for (const row of rows) {
       row.hidden = !row.querySelector('td:not([hidden]) .enc-hit');
-      if (!row.hidden) {
-        shownFamilies++;
-        row.style.setProperty('--mcol', shownFamilies + 1);
-      }
     }
     matrix.classList.toggle('enc-filtered', Boolean(group));
-    table.style.setProperty('--shown-families', shownFamilies);
-    table.style.setProperty('--family-row', visibleCount + 1);
     insight.textContent = group?.finding || '';
     insight.hidden = !group;
     setTabStop(table.querySelector('td:not([hidden]) .enc-hit'));
@@ -192,8 +184,7 @@
     const directions = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
     if (!(event.key in directions)) return;
     event.preventDefault();
-    let [dx, dy] = directions[event.key];
-    if (getComputedStyle(table).display === 'grid') [dx, dy] = [dy, dx];
+    const [dx, dy] = directions[event.key];
     const cell = button.closest('td');
     let x = cell.cellIndex;
     let y = cell.parentElement.sectionRowIndex;
