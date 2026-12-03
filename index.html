@@ -32,7 +32,7 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css?v=resource-links">
-  <link rel="stylesheet" href="exhibit.css?v=resource-links">
+  <link rel="stylesheet" href="exhibit.css?v=resources-directory">
   <link rel="stylesheet" href="opening.css?v=intro-entry-2">
   <link rel="stylesheet" href="reading.css?v=endfield-sand">
   <link rel="stylesheet" href="reading-explorer.css?v=settings-intro">
@@ -42,8 +42,7 @@
   <link rel="stylesheet" href="intervention-explorer.css?v=phone-layout">
   <link rel="stylesheet" href="painting.css">
   <link rel="stylesheet" href="atlas.css">
-  <link rel="stylesheet" href="exa-reading.css?v=findings-mobile-links">
-  <link rel="stylesheet" href="exa-protocol.css?v=conclusion-marker">
+  <link rel="stylesheet" href="exa-reading.css?v=paper-intro-question">
   <link rel="stylesheet" href="exa-readouts.css?v=plain-divider">
   <link rel="stylesheet" href="exa-motion-chapters.css?v=phone-controls">
   <link rel="stylesheet" href="intervention-examples.css?v=mass-reference">
@@ -119,7 +118,7 @@
           <li><a href="#observations"><i aria-hidden="true"></i><span>Cues</span></a></li>
           <li><a href="#events"><i aria-hidden="true"></i><span>Events</span></a></li>
           <li><a href="#interventions"><i aria-hidden="true"></i><span>Interventions</span></a></li>
-          <li><a href="#conclusion"><i aria-hidden="true"></i><span>Conclusion</span></a></li>
+          <li><a href="#resources"><i aria-hidden="true"></i><span>Resources</span></a></li>
         </ol>
       </div>
     </nav>
@@ -176,8 +175,8 @@
             </p>
             <p class="affils">
               <span><sup>1</sup> National University of Singapore</span><span><sup>2</sup> Nanyang Technological University</span><span><sup>3</sup> University of Oxford</span>
-              <span class="author-note"><span>† Equal contribution</span><span>* Corresponding author</span></span>
             </p>
+            <p class="author-note"><span>† Equal contribution</span><span>* Corresponding author</span></p>
           </div>
         </div>
       </section>
@@ -186,7 +185,7 @@
         <div class="story-opening">
           <div class="story-copy">
             <h2 id="intro-title">Introduction</h2>
-            <p>Predicting how objects move requires information about their properties and interactions. A video-generation or question-answering score leaves open which physical cues a model actually learned.</p>
+            <p>Pretrained foundation models are increasingly used for perception [14], video generation [52], robotic interaction [11], and world modeling [2]. These applications demand more than object recognition and semantic reasoning: they require recovering physical properties [50], characterizing motion, inferring dynamical factors, and anticipating interaction outcomes. Yet foundation models learn from diverse sensory inputs, including images [42], videos [5], audio [31], and touch [30], through objectives such as masked reconstruction [48], generation [20], language alignment [45], and geometric reconstruction [47]. Such differences may shape which physical information their representations retain. A fundamental question therefore arises: <em>What physical information is encoded across modalities and pretraining objectives, and how does it support physical understanding and prediction?</em></p>
             <blockquote>Which physical quantities can we read from a model’s features, and which does it use to predict what happens next?</blockquote>
           </div>
           <aside class="intro-findings" aria-labelledby="intro-findings-title">
@@ -1221,52 +1220,64 @@
           </div>
         </section>
       </div></section>
-      <section data-ark-theme="exa" data-ark-depth="maximal" class="conclusion section" id="conclusion" aria-labelledby="conclusion-title"><div class="shell">
-        <div class="story-close">
-          <h2 id="conclusion-title">Conclusion</h2>
-          <div class="conclusion-overview">
-            <p class="conclusion-claim"><strong>We evaluated physical information in foundation-model representations through <a href="#study">probing</a>, <a href="#observations">observation controls</a> and <a href="#interventions">feature interventions</a>.</strong></p>
-            <p class="conclusion-synthesis">Probing accuracy alone overstates physical understanding. Encoding, transfer and use in prediction must be assessed separately.</p>
-          </div>
-          <dl class="conclusion-results">
-            <div>
-              <dt><a href="#study">Frozen-feature readouts</a></dt>
-              <dd>Object properties and position are widely recoverable. How well a readout recovers motion varies across models.</dd>
-            </div>
-            <div>
-              <dt><a href="#observations">Observation controls</a></dt>
-              <dd>Changing the frame sequence, viewpoint or object shape often disrupts a fixed readout, even when a newly fitted readout recovers the same physical quantity.</dd>
-            </div>
-            <div>
-              <dt><a href="#events">Event judgments and future prediction</a></dt>
-              <dd>Models can recognize collisions yet struggle to detect when solid objects pass through each other. Different models lead on different future motion targets.</dd>
-            </div>
-            <div>
-              <dt><a href="#interventions">Feature interventions</a></dt>
-              <dd>A variable can be readable and have little influence on a forecast. The effect of editing its features follows its causal role, including in a frozen V-JEPA predictor.</dd>
-            </div>
-          </dl>
-        </div>
-      </div></section>
     </main>
-    <footer>
-      <div class="shell footer-inner">
-        <span class="brand">Physical Probing</span>
-        <nav class="footer-actions" aria-label="Project resources and navigation">
-          <button type="button" disabled title="Paper on arXiv, coming soon">arXiv</button>
-          <a href="https://github.com/vid-gen/physics-probe-code" title="Project code on GitHub">GitHub</a>
-          <a href="https://huggingface.co/datasets/Agnoto/physics-probe-artifacts" title="Project dataset on Hugging Face">Hugging Face</a>
-          <a href="#top">Back to top</a>
-        </nav>
-        <p>What Do Foundation Models Know About Physics?</p>
-        <span class="footer-year">2026</span>
+    <footer class="resources-footer" id="resources" aria-labelledby="resources-title">
+      <div class="shell resources-directory">
+        <h2 id="resources-title">Resources</h2>
+        <div class="directory-row">
+          <span class="directory-copy"><strong>Paper</strong><span>What Do Foundation Models Know About Physics?</span></span>
+          <span class="directory-action is-pending">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg>
+            arXiv forthcoming
+          </span>
+        </div>
+        <a href="https://huggingface.co/datasets/Agnoto/physics-probe-artifacts" class="directory-row">
+          <span class="directory-copy"><strong>Dataset</strong><span>Download the data and artifacts used in the experiments.</span></span>
+          <span class="directory-action">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0"/></svg>
+            Hugging Face <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+        <a href="https://github.com/vid-gen/physics-probe-code" class="directory-row">
+          <span class="directory-copy"><strong>Code</strong><span>Explore the code for probing, observation controls, and feature interventions.</span></span>
+          <span class="directory-action">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5 M17 7l5 5-5 5 M14 4l-4 16"/></svg>
+            GitHub <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+        <a href="https://github.com/vid-gen/physics-probe-code/blob/main/REPRODUCE.md" class="directory-row">
+          <span class="directory-copy"><strong>Documentation</strong><span>Follow the setup instructions and reproduce the experiments.</span></span>
+          <span class="directory-action">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1zm0 0v14"/></svg>
+            Read guide <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+        <details class="directory-citation" open>
+          <summary class="directory-row">
+            <span class="directory-copy"><strong>BibTeX</strong><span>Cite this work.</span></span>
+            <span class="directory-action">Citation <svg class="citation-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+          </summary>
+          <div class="citation-panel">
+            <div class="citation-tools">
+              <span class="citation-status" role="status"></span>
+              <button type="button" class="citation-copy" hidden>Copy BibTeX</button>
+            </div>
+            <pre><code id="resource-bibtex">@misc{wang2026physicsprobe,
+  title  = {{What Do Foundation Models Know About Physics?}},
+  author = {Wang, Meng and Bao, Mingyang and Li, Jason and Wu, Shengqiong and Fei, Hao},
+  year   = {2026},
+  url    = {https://vid-gen.github.io/physics-probe/}
+}</code></pre>
+          </div>
+        </details>
+        <div class="directory-end"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
       </div>
     </footer>
   </div>
   <script src="presentation.js?v=observation-carousel"></script>
   <script src="observation-carousel.js?v=post-video-3000"></script>
   <script src="atlas.js"></script>
-  <script src="reading-explorer.js?v=probe-flow"></script>
+  <script src="reading-explorer.js?v=resource-citation"></script>
   <script src="matrix-explorer.js?v=phone-layout"></script>
   <script src="transfer-explorer.js"></script>
   <script src="event-explorer.js?v=future-targets"></script>

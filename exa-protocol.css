@@ -53,11 +53,14 @@
 }
 #conclusion .conclusion-claim a { color: var(--read-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .1em; }
 #conclusion .conclusion-claim a:is(:hover,:focus-visible) { text-decoration-thickness: 2px; }
-#conclusion .conclusion-overview .conclusion-synthesis {
-  max-width: 49ch;
-  margin-top: 1.3rem;
-  color: var(--quiet);
-  font: 400 1rem/1.55 var(--body);
+#conclusion .conclusion-synthesis {
+  grid-column: 1 / -1;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.1rem;
+  color: var(--ink);
+  font: 400 clamp(1rem, 1.25vw, 1.2rem)/1.55 var(--body);
+  text-wrap: pretty;
 }
 #conclusion .conclusion-results { margin: 0 }
 #conclusion .conclusion-results > div + div {

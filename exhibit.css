@@ -190,59 +190,93 @@ html { scroll-padding-top: calc(var(--chapter-block) + .5rem) }
 .author-list { color: var(--frost); font: 550 clamp(.94rem,1.16vw,1.12rem)/1.4 var(--body) }
 .author-list sup,.affils sup { color: var(--ark-signal) }
 .affils { color: var(--mist); font-size: .83rem }
-.affils .author-note {
-  display: inline-flex; flex-wrap: wrap; column-gap: 1rem;
-  margin: 0 0 0 clamp(0rem, 11vw - 6rem, 3.5rem);
-  color: var(--mist); font: .78rem/1.45 var(--body);
+.cover-authors .author-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem 1rem;
+  margin: .2rem 0 0;
+  color: var(--mist);
+  font: .78rem/1.45 var(--body);
 }
-footer { border-top:1px solid var(--hair) }
-.footer-inner {
-  display:grid;
-  grid-template-areas:"brand actions title year";
-  grid-template-columns:auto minmax(max-content,1fr) minmax(min-content,max-content) auto;
-  gap:.75rem clamp(.8rem,1.5vw,1.65rem);
-  padding-block:1.5rem;
+.cover-authors .author-note span { white-space: nowrap }
+
+.resources-footer { border-top: 1px solid var(--hair) }
+.resources-directory {
+  max-width: 74rem;
+  padding-block: clamp(3.5rem, 6vw, 6.5rem) clamp(2rem, 4vw, 4rem);
 }
-.footer-inner .brand { grid-area:brand; white-space:nowrap }
-.footer-inner p { grid-area:title; color:var(--mist); margin:0 }
-.footer-inner .footer-year { grid-area:year; justify-self:end }
-.footer-actions {
-  grid-area:actions;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:clamp(.25rem,1.1vw,.85rem);
+.resources-directory h2 {
+  margin-bottom: clamp(1.75rem, 3.3vw, 3.5rem);
+  font: 650 clamp(2.25rem, 3.4vw, 3.5rem)/1.08 var(--body);
+  letter-spacing: -.045em;
 }
-.footer-actions :is(button,a) {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:2.75rem;
-  padding:.35rem clamp(.3rem,1.4vw,1rem);
-  border:1px solid #617780;
-  border-radius:2rem;
-  font:500 clamp(.75rem,2vw,.875rem)/1.1 var(--body);
-  white-space:nowrap;
+.directory-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.35rem .25rem;
+  border-top: 1px solid var(--hair);
 }
-.footer-actions button:disabled { background:transparent; color:#bacacf; opacity:1; cursor:default }
-.footer-actions a { border-color:var(--ark-signal); color:var(--ark-signal) }
-.footer-actions a:is(:hover,:focus-visible) { background:var(--ark-signal); color:var(--midnight) }
-@media (max-width:52rem) {
-  .footer-inner {
-    grid-template-areas:"brand title year" "actions actions actions";
-    grid-template-columns:auto 1fr auto;
-  }
-  .footer-inner p { justify-self:end }
+.resources-directory h2 + .directory-row { border-top-color: var(--mist) }
+.directory-copy { display: grid; gap: .22rem }
+.directory-copy strong { font: 600 clamp(1.18rem, 1.6vw, 1.5rem)/1.25 var(--body); letter-spacing: -.025em }
+.directory-copy > span, .citation-status { color: var(--mist); font-size: .94rem; line-height: 1.5 }
+.directory-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .42rem;
+  color: var(--ark-signal);
+  font: 650 .78rem/1.35 var(--body);
+  letter-spacing: .046em;
+  text-transform: uppercase;
 }
-@media (max-width:40rem) {
-  .footer-inner {
-    grid-template-areas:"brand year" "title title" "actions actions";
-    grid-template-columns:1fr auto;
-  }
-  .footer-inner p { justify-self:start }
+.directory-action.is-pending { color: var(--mist); font-weight: 500 }
+.directory-action svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+a.directory-row:is(:hover, :focus-visible) .directory-copy strong,
+.directory-citation summary:is(:hover, :focus-visible) .directory-copy strong { text-decoration: underline; text-underline-offset: .16em }
+.directory-citation summary { cursor: pointer; list-style: none }
+.directory-citation summary::-webkit-details-marker { display: none }
+.directory-citation[open] .citation-chevron { transform: rotate(180deg) }
+.citation-panel { padding: 0 .25rem 1.5rem }
+.citation-tools { display: flex; align-items: center; justify-content: end; gap: .65rem; flex-wrap: wrap }
+.citation-copy, .directory-end a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-height: 2.75rem;
+  padding: .55rem 1.05rem;
+  border: 1px solid var(--halo);
+  border-radius: .5rem;
+  background: transparent;
+  color: var(--frost);
+  font: 550 .94rem/1.25 var(--body);
+  cursor: pointer;
 }
-@media print { .footer-actions { display:none } }
+.citation-copy[hidden] { display: none }
+.citation-panel pre {
+  margin: .6rem 0 0;
+  padding: clamp(1rem, 2vw, 1.65rem);
+  border-radius: .55rem;
+  background: var(--night-plate);
+  color: var(--frost);
+  font: .875rem/1.7 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.directory-end { border-top: 1px solid var(--hair); padding-top: clamp(1.5rem, 3vw, 3rem); text-align: center }
+.directory-end a { border-radius: 2rem; padding-inline: 1.35rem }
+.citation-copy:is(:hover, :focus-visible), .directory-end a:is(:hover, :focus-visible) { color: var(--ark-signal); border-color: currentColor }
+@media (max-width: 36rem) {
+  .directory-row { grid-template-columns: minmax(0, 1fr); gap: .65rem; padding-block: 1.15rem }
+  .directory-citation summary { grid-template-columns: minmax(0, 1fr) auto }
+}
+@media print {
+  .citation-tools, .directory-end { display: none }
+  .resources-directory { padding-block: 1.5rem }
+  .resources-footer, .resources-footer .directory-copy > span, .resources-footer .directory-action, .citation-panel pre { color: #101b29; background: white }
+}
 
 @media (max-width:800px) {
   .cover-layout {
@@ -260,7 +294,6 @@ footer { border-top:1px solid var(--hair) }
   :root[data-ark-theme="exa"] { --margin:clamp(1.15rem,5.1vw,2.25rem) }
   .chapter-nav ol { justify-content:space-between; gap:.2rem }
   .chapter-nav a { min-width:2.5rem; min-height:2.6rem; gap:.33rem; font-size:clamp(.75rem,2.75vw,.85rem) }
-  .footer-inner .footer-year { border:0 }
 }
 @container (max-width: 24rem) {
   .hero-copy .resource-row { column-gap: calc(.55rem + 2ch) }

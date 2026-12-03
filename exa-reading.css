@@ -103,7 +103,7 @@ html[data-chapter]:not([data-chapter="overview"]) .chapter-nav {
   padding: 0;
   border: 0;
   color: #c7f9f2;
-  font: italic 450 clamp(1.65rem, 2.35vw, 2.7rem)/1.18 var(--serif);
+  font: italic 450 clamp(1.3rem, 1.85vw, 2.125rem)/1.26 var(--serif);
   letter-spacing: -.035em;
 }
 #introduction .intro-findings {
