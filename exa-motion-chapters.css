@@ -64,28 +64,49 @@
 #observations .trial-index {
   display: grid;
   grid-template-columns: repeat(8, minmax(0,1fr));
-  border-block: 1px solid #41495b;
+  gap: clamp(.3rem,.6vw,.65rem);
+  padding: clamp(.65rem,1vw,1rem);
+  border-block-start: 1px solid #41495b;
   background: #1d2939;
 }
 #observations .trial-index[hidden] { display: none; }
 #observations .trial-index button {
+  --pose: 0;
   display: grid;
   justify-items: center;
   align-content: center;
   gap: .4rem;
   min-width: 0;
-  min-height: 4.6rem;
-  padding: .45rem .25rem;
-  border: 0;
-  border-inline-end: 1px solid #30384a;
-  border-block-end: 3px solid transparent;
-  border-radius: 0;
+  min-height: 4.1rem;
+  padding: .4rem .2rem;
+  border: 1px solid #526474;
+  border-radius: .7rem;
   background: transparent;
   color: #c3cbd9;
+  cursor: pointer;
   font: 550 clamp(.72rem,.96vw,.9rem)/1.18 var(--body);
 }
-#observations .trial-index button:last-child { border-inline-end: 0; }
-#observations .trial-index svg {
+#observations .trial-index button[aria-pressed="true"] {
+  border-color: var(--read-accent);
+  background: #15353f;
+  color: var(--read-accent);
+}
+#observations .trial-index button:is(:active,:focus-visible) {
+  --pose: 1;
+  --trace: 1;
+  color: var(--read-accent);
+  border-color: currentColor;
+}
+#observations .trial-index button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (hover: hover) {
+  #observations .trial-index button:hover {
+    --pose: 1;
+    --trace: 1;
+    color: var(--read-accent);
+    border-color: currentColor;
+  }
+}
+#observations .trial-icon {
   display: block;
   width: clamp(2.15rem,3.6vw,3.4rem);
   height: 1.45rem;
@@ -95,13 +116,28 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-#observations .trial-index .key-frame { fill: currentColor; stroke: none; }
-#observations .trial-index button:is(:hover,:focus-visible,[aria-pressed="true"]) { color: var(--read-accent); }
-#observations .trial-index button[aria-pressed="true"] {
-  border-block-end-color: var(--read-accent);
-  background: linear-gradient(0deg,#14383e,#17212a);
+.trial-icon .trial-ink { stroke-dasharray: var(--trace,var(--rest,.74)) 1; }
+.trial-icon .trial-route { --rest: .87; }
+.trial-icon .key-frame { fill: currentColor; stroke: none; }
+.trial-icon :is(.trial-yaw-box,.trial-box-small,.trial-box-large,.trial-cylinder) {
+  transform-box: fill-box;
+  transform-origin: center;
 }
-#observations .trial-index button:focus-visible { outline-offset: -4px; }
+.trial-icon .trial-yaw-box { transform: skewY(calc(-14deg * var(--pose))) scaleX(calc(1 - .25 * var(--pose))); }
+.trial-icon .trial-elevation { transform-origin: 8px 20px; transform: rotate(calc(-10deg * var(--pose))); }
+.trial-icon .trial-box-small { transform: translateX(calc(2px * var(--pose))) scale(calc(1 - .18 * var(--pose))); }
+.trial-icon .trial-box-large { transform: scale(calc(1 + .13 * var(--pose))); }
+.trial-icon .trial-cylinder { transform: rotate(calc(-12deg * var(--pose))); }
+.trial-icon .trial-rim { --rest: 0; opacity: calc(.7 * var(--pose)); }
+.trial-icon .trial-playhead { opacity: var(--pose); transform: translateX(calc(var(--travel) * var(--pose))); }
+.trial-icon .trial-first { --travel: -17px; }
+.trial-icon .trial-last { --travel: 17px; }
+.trial-icon .trial-rewind { transform: translateX(calc(-4px * var(--pose))); }
+@media (prefers-reduced-motion: no-preference) {
+  .trial-icon :is(path,rect,g) {
+    transition: stroke-dasharray .55s ease, transform .45s ease, opacity .3s ease;
+  }
+}
 
 /* The transfer curves share the chapter's slate surface and the matrix's family colors. */
 #observations .transfer-results {
@@ -210,8 +246,6 @@
 #events .range-table .plot-cell { background-color: #131c2b; }
 @media (max-width: 48.75rem) {
   #observations .trial-index { grid-template-columns: repeat(4,minmax(0,1fr)); }
-  #observations .trial-index button:nth-child(-n+4) { border-block-start: 1px solid #30384a; }
-  #observations .trial-index button:nth-child(4n) { border-inline-end: 0; }
   #observations .trial-index button { min-height: 3.5rem; gap: .2rem; }
   #observations .transfer-results { padding: clamp(1rem,3.5vw,1.7rem); }
   #observations .transfer-results figcaption { gap: .55rem; }

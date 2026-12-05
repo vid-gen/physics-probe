@@ -152,7 +152,7 @@
   align-items: baseline;
   gap: .32em;
   color: #e9e9de;
-  font: 510 clamp(11px,5.4cqw,16px)/1.45 var(--body,Arial,sans-serif);
+  font: 510 clamp(11px,5.4cqw,16px)/1.45 "Noto Sans", var(--body,Arial,sans-serif);
   letter-spacing: -.02em;
 }
 .hero-atlas .atlas-names li::before { content: ""; width: .28em; height: .28em; flex: none; align-self: center; border-radius: 50%; background: var(--atlas-active) }

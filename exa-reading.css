@@ -58,7 +58,57 @@
   font-size: clamp(2.4rem, 3.65vw, 3.65rem);
   line-height: 1.01;
 }
-.probe-heading > .section-finding { max-width: none }
+@font-face {
+  font-family: "Geist";
+  src: url("assets/geist-roman-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+.probe-flow > li > span, .edit-flow > li > strong {
+  font-family: "Geist", var(--body);
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("assets/noto-sans-roman-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("assets/noto-sans-dagger.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+2020;
+}
+.probe-heading > .section-finding {
+  max-width: none;
+  font-family: "Noto Sans", var(--body);
+}
+/* Use one typeface for data labels, including generated mobile labels. */
+:is(.encoded-matrix, .transfer-results, .event-figure, .future-figure,
+    .use-scatter, .shape-scores, .native-result) {
+  --body: Arial, Helvetica, sans-serif;
+  font-family: var(--body);
+}
+.range-table, .event-figure .chart-unit {
+  --mono: var(--body);
+}
+.range-table {
+  --small-number: var(--body);
+}
+
+/* Keep explanatory copy distinct from labels on the axes and in the tables. */
+:is(.matched figcaption > p, .transfer-results figcaption > p,
+    .future-protocol, .future-finding, .native h3 + p,
+    .use-scatter__key dd, .loss-definition,
+    .directory-row, .citation-tools, .directory-end) {
+  --body: "Noto Sans", "Segoe UI", Arial, sans-serif;
+  font-family: var(--body);
+}
+
 .section[data-ark-theme="exa"] .chart-switch button { border-radius: 2rem }
 .section[data-ark-theme="exa"] .chart-switch button[aria-pressed="true"] {
   color: #080914;
@@ -96,7 +146,25 @@ html[data-chapter]:not([data-chapter="overview"]) .chapter-nav {
   letter-spacing: -.06em;
   margin-bottom: clamp(1.35rem, 2.4vw, 2.6rem);
 }
-#introduction .story-copy > p { color: var(--body-copy); max-width: 48ch }
+@font-face {
+  font-family: "Lora";
+  src: url("assets/lora-roman-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Charter";
+  src: url("assets/charter-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+#introduction .story-copy > p {
+  font-family: "Charter", Georgia, serif;
+  color: var(--body-copy);
+  max-width: 48ch;
+}
 #introduction .story-copy blockquote {
   margin-block: clamp(1.35rem, 2.35vw, 2.5rem);
   max-width: 29ch;
@@ -130,7 +198,11 @@ html[data-chapter]:not([data-chapter="overview"]) .chapter-nav {
 #introduction .intro-findings li:last-child { border-bottom: 1px solid #435268 }
 #introduction .intro-findings li a { align-items: baseline; gap: .55rem; padding-block: .8rem; }
 #introduction .intro-findings a span { color: #96a8bc; font: 500 .74rem/1.4 var(--mono) }
-#introduction .intro-findings a strong { font-size: clamp(.88rem, 1vw, 1.01rem); line-height: 1.42 }
+#introduction .intro-findings a strong {
+  font-family: "Lora", Georgia, serif;
+  font-size: clamp(.88rem, 1vw, 1.01rem);
+  line-height: 1.42;
+}
 #introduction .intro-findings a::after { opacity: .6 }
 #introduction .intro-findings li[data-preview] a :is(span,strong),
 #introduction .intro-findings a:is(:hover,:focus-visible) :is(span,strong) { color: #97f4ea }
@@ -168,7 +240,7 @@ html[data-chapter]:not([data-chapter="overview"]) .chapter-nav {
   height: auto;
   aspect-ratio: 1;
   padding: 0;
-  font: 600 .77rem/1 var(--mono);
+  font: 600 .77rem/1 Arial, sans-serif;
   cursor: pointer;
 }
 .orbit-stops button:nth-child(1) { left: 50%; top: 9% }

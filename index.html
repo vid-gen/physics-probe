@@ -19,7 +19,7 @@
   <meta property="og:title" content="What Do Foundation Models Know About Physics?">
   <meta property="og:description" content="From frozen representations to physical predictions. Research by Meng Wang, Mingyang Bao, Jason Li, Shengqiong Wu, and Hao Fei.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
   <script>
     (() => {
       if (location.hash) return;
@@ -32,7 +32,7 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css?v=resource-links">
-  <link rel="stylesheet" href="exhibit.css?v=resources-directory">
+  <link rel="stylesheet" href="exhibit.css?v=noto-bibtex">
   <link rel="stylesheet" href="opening.css?v=intro-entry-2">
   <link rel="stylesheet" href="reading.css?v=endfield-sand">
   <link rel="stylesheet" href="reading-explorer.css?v=settings-intro">
@@ -40,11 +40,11 @@
   <link rel="stylesheet" href="transfer-explorer.css?v=phone-layout">
   <link rel="stylesheet" href="event-explorer.css?v=phone-layout">
   <link rel="stylesheet" href="intervention-explorer.css?v=phone-layout">
-  <link rel="stylesheet" href="painting.css">
-  <link rel="stylesheet" href="atlas.css">
-  <link rel="stylesheet" href="exa-reading.css?v=paper-intro-question">
+  <link rel="stylesheet" href="painting.css?v=space-grotesk-labels">
+  <link rel="stylesheet" href="atlas.css?v=noto-names">
+  <link rel="stylesheet" href="exa-reading.css?v=chart-copy-type">
   <link rel="stylesheet" href="exa-readouts.css?v=plain-divider">
-  <link rel="stylesheet" href="exa-motion-chapters.css?v=phone-controls">
+  <link rel="stylesheet" href="exa-motion-chapters.css?v=trial-stroke-icons">
   <link rel="stylesheet" href="intervention-examples.css?v=mass-reference">
   <link rel="stylesheet" href="body-panels.css">
 </head>
@@ -730,28 +730,28 @@
           </div>
           <div class="trial-index" role="group" aria-label="Choose an observation control" hidden>
             <button type="button" aria-controls="control-yaw" aria-pressed="true">
-              <svg viewBox="0 0 52 24" aria-hidden="true"><path d="M5 18c5-11 33-13 41-4m-1-6 2 7-7 1"/><rect x="20" y="10" width="10" height="9"/></svg><span>35° yaw</span>
+              <svg class="trial-icon" viewBox="0 0 52 24" aria-hidden="true"><rect class="trial-yaw-box" x="20" y="10" width="10" height="9"/><path class="trial-ink" pathLength="1" d="M46 14C36 5 11 7 5 18"/><path d="m44 8 2 6-7 2"/></svg><span>35° yaw</span>
             </button>
             <button type="button" aria-controls="control-elevation" aria-pressed="false">
-              <svg viewBox="0 0 52 24" aria-hidden="true"><path d="M4 20h44M8 20 40 6m-7-1 9 0-5 7M18 20a11 11 0 0 0-1-4"/></svg><span>15° elevation</span>
+              <svg class="trial-icon" viewBox="0 0 52 24" aria-hidden="true"><path d="M4 20h44"/><g class="trial-elevation"><path d="m8 20 34-11m-7-2 7 2-4 6"/></g><path class="trial-ink" pathLength="1" d="M18 20a10 10 0 0 0-1.4-5"/></svg><span>15° elevation</span>
             </button>
             <button type="button" aria-controls="control-new-boxes" aria-pressed="false">
-              <svg viewBox="0 0 52 24" aria-hidden="true"><path d="m4 10 7-4 7 4-7 4zM4 10v7l7 4 7-4v-7m-7 4v7m19-13 8-4 8 4-8 4zM30 8v9l8 4 8-4V8m-8 4v9"/></svg><span>New boxes</span>
+              <svg class="trial-icon" viewBox="0 0 52 24" aria-hidden="true"><path class="trial-box-small" d="m5 9 7-4 7 4-7 4zM5 9v8l7 4 7-4V9m-7 4v8"/><path class="trial-box-large" d="m30 8 8-4 8 4-8 4zM30 8v9l8 4 8-4V8m-8 4v9"/></svg><span>New boxes</span>
             </button>
             <button type="button" aria-controls="matched-trajectories" aria-pressed="false">
-              <svg viewBox="0 0 52 24" aria-hidden="true"><ellipse cx="26" cy="6" rx="9" ry="3"/><path d="M17 6v12c0 4 18 4 18 0V6"/></svg><span>Cylinders</span>
+              <svg class="trial-icon" viewBox="0 0 52 24" aria-hidden="true"><g class="trial-cylinder"><ellipse cx="26" cy="6" rx="9" ry="3"/><path d="M17 6v12c0 4 18 4 18 0V6"/><path class="trial-rim trial-ink" pathLength="1" d="M17 17c2-3 16-3 18 0"/></g></svg><span>Cylinders</span>
             </button>
             <button type="button" aria-controls="control-first-frame" aria-pressed="false">
-              <svg viewBox="0 0 52 24" aria-hidden="true"><path d="M4 5h9v14H4zm17 0h9v14h-9zm17 0h9v14h-9z"/><path class="key-frame" d="M7 8h3v8H7z"/></svg><span>First frame</span>
+              <svg class="trial-icon" viewBox="0 0 52 24" aria-hidden="true"><path d="M4 5h9v14H4zm17 0h9v14h-9zm17 0h9v14h-9z"/><path class="key-frame" d="M7 8h3v8H7z"/><path class="trial-playhead trial-first" d="M21 22h9"/></svg><span>First frame</span>
             </button>
             <button type="button" aria-controls="control-last-frame" aria-pressed="false">
-              <svg viewBox="0 0 52 24" aria-hidden="true"><path d="M4 5h9v14H4zm17 0h9v14h-9zm17 0h9v14h-9z"/><path class="key-frame" d="M41 8h3v8h-3z"/></svg><span>Last frame</span>
+              <svg class="trial-icon" viewBox="0 0 52 24" aria-hidden="true"><path d="M4 5h9v14H4zm17 0h9v14h-9zm17 0h9v14h-9z"/><path class="key-frame" d="M41 8h3v8h-3z"/><path class="trial-playhead trial-last" d="M21 22h9"/></svg><span>Last frame</span>
             </button>
             <button type="button" aria-controls="control-shuffle" aria-pressed="false">
-              <svg viewBox="0 0 52 24" aria-hidden="true"><path d="M4 6h10c8 0 14 12 22 12h10m-5-4 5 4-5 4M4 18h10c4 0 7-3 9-5m5-5c3-2 4-2 8-2h10m-5-4 5 4-5 4"/></svg><span>Shuffle</span>
+              <svg class="trial-icon" viewBox="0 0 52 24" aria-hidden="true"><path class="trial-ink trial-route" pathLength="1" d="M45 18h-9c-8 0-14-12-22-12H4"/><path class="trial-ink trial-route" pathLength="1" d="M45 6h-9c-4 0-5 0-8 2m-5 5c-2 2-5 5-9 5H4"/><path d="m40 14 5 4-5 4m0-20 5 4-5 4"/></svg><span>Shuffle</span>
             </button>
             <button type="button" aria-controls="control-reverse" aria-pressed="false">
-              <svg viewBox="0 0 52 24" aria-hidden="true"><path d="M45 12H7m7-7-7 7 7 7m9-14-7 7 7 7"/></svg><span>Reverse</span>
+              <svg class="trial-icon" viewBox="0 0 52 24" aria-hidden="true"><path class="trial-ink" pathLength="1" d="M12 12h34"/><g class="trial-rewind"><path d="m18 5-7 7 7 7"/><path d="m26 5-7 7 7 7"/></g></svg><span>Reverse</span>
             </button>
           </div>
           <span class="sr-only" role="status" data-announcement></span>
@@ -1276,7 +1276,7 @@
   </div>
   <script src="presentation.js?v=observation-carousel"></script>
   <script src="observation-carousel.js?v=post-video-3000"></script>
-  <script src="atlas.js"></script>
+  <script src="atlas.js?v=particle-sweep-speed"></script>
   <script src="reading-explorer.js?v=resource-citation"></script>
   <script src="matrix-explorer.js?v=phone-layout"></script>
   <script src="transfer-explorer.js"></script>

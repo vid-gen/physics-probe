@@ -78,7 +78,7 @@ const drawAtlasRing = (() => {
       const major=i%12===0;
       line(g,polar(225.8,angle),polar(major?234:229.6,angle),major?"#a7b0a9":"#607079",major?1.25:.86);
     }
-    // The inboard guide vanes are clocked against the fabric, so motion reveals parallax.
+    // The inboard guide vanes are offset from the particles, so motion reveals parallax.
     for(let i=0;i<64;i++){
       const a=i*TAU/64;
       g.beginPath(); g.moveTo(...polar(232,a));
@@ -88,77 +88,168 @@ const drawAtlasRing = (() => {
     }
   }
 
-  // Three continuous, counterwoven tapes share a toroidal bed. Altitude determines
-  // occlusion as well as the axial projection, producing actual over/under crossings.
-  const textiles = [
-    {dark:[22,49,67], mid:[93,165,178], glint:[228,255,248], phase:.16, spread:.98},
-    {dark:[63,44,40], mid:[197,144,95], glint:[255,240,201], phase:2.24, spread:.90},
-    {dark:[33,48,72], mid:[130,161,191], glint:[242,247,255], phase:4.27, spread:1.07}
+  const particleBands = [
+    { shadow: [72, 131, 147], light: [139, 246, 235], phase: .16 },
+    { shadow: [154, 106, 65], light: [255, 200, 124], phase: 2.24 },
+    { shadow: [94, 120, 158], light: [204, 220, 255], phase: 4.27 }
   ];
-  function strand(angle, band, lane) {
-    const m = textiles[band], f = lane - .5;
-    const twist = 3*angle + .39*Math.sin(2*angle-.45) + m.phase
-      + f * m.spread + .12*f*Math.cos(5*angle + m.phase);
-    const ridge = 307 + 7*Math.sin(2*angle-.4) + 5*Math.sin(5*angle+.15);
-    const radius = ridge + (64 + 6*Math.sin(angle*2+.64)) * Math.cos(twist)
-      + 5*f*Math.sin(angle*4-m.phase);
-    const height = Math.sin(twist);
-    const c=Math.cos(angle), s=Math.sin(angle);
-    return {x: radius*c + 9*height, y:radius*s - 21*height, z:height, twist};
+  const shades = 8;
+  const particleColors = particleBands.flatMap(({shadow, light}) =>
+    Array.from({length: shades}, (_, i) => ink(mix(shadow, light, i / (shades - 1))))
+  );
+
+  function particleGrid(width) {
+    // Size the lattice in CSS pixels so the gaps survive on small displays.
+    const spacing = Math.max(6, Math.min(15, 3600 / width));
+    const columns = Math.round(TAU * 312 / spacing);
+    const rows = 2 * Math.max(2, Math.round(27 / spacing)) + 1;
+    return { spacing, columns, rows, moving: new Map(), lastTime: 0 };
   }
 
-  function braid(g) {
-    const slices=80, lanes=43, steps=5;
-    g.lineCap="round"; g.lineJoin="round";
-    const panels=[];
-    for(let k=0;k<slices;k++){
-      const a=TAU*k/slices, sweep=TAU/slices;
-      const mid=a+sweep/2;
-      for(let band=0;band<textiles.length;band++){
-        panels.push({a,sweep,mid,band,z:strand(mid,band,.5).z});
+  function bandSection(angle, band, out) {
+    const bend = Math.sin(2 * angle - .45);
+    const twist = 3 * angle + .37 * bend + particleBands[band].phase;
+    out.depth = Math.sin(twist);
+    out.radius = 312 + 6 * bend + 59 * Math.cos(twist);
+    out.halfWidth = 12 + 16 * Math.abs(out.depth);
+  }
+
+  // The wall normal includes the changing radius and width around the bend.
+  function collideWithWall(particle, restX, restY, band, clearance, section) {
+    const x = restX + particle.dx, y = restY + particle.dy;
+    const angle = Math.atan2(y, x), radius = Math.hypot(x, y);
+    bandSection(angle, band, section);
+    const across = radius - section.radius;
+    const limit = section.halfWidth - clearance;
+    if (Math.abs(across) <= limit) return;
+
+    const side = Math.sign(across);
+    const wallRadius = section.radius + side * limit;
+    const ux = Math.cos(angle), uy = Math.sin(angle);
+    const bendSlope = 2 * Math.cos(2 * angle - .45);
+    const twist = 3 * angle + .37 * Math.sin(2 * angle - .45) + particleBands[band].phase;
+    const twistSlope = 3 + .37 * bendSlope;
+    const radiusSlope = 6 * bendSlope - 59 * section.depth * twistSlope;
+    const widthSlope = 16 * Math.sign(section.depth) * Math.cos(twist) * twistSlope;
+    const slope = (radiusSlope + side * widthSlope) / wallRadius;
+    const normalScale = side / Math.hypot(1, slope);
+    const nx = (ux + slope * uy) * normalScale, ny = (uy - slope * ux) * normalScale;
+    particle.dx = wallRadius * ux - restX;
+    particle.dy = wallRadius * uy - restY;
+    const impact = particle.vx * nx + particle.vy * ny;
+    if (impact > 0) {
+      const rebound = (1 + .76) * impact;
+      particle.vx -= rebound * nx;
+      particle.vy -= rebound * ny;
+    }
+  }
+
+  // Measure against the swept segment so a quick pass also reaches dots between frames.
+  function sweepFraction(pointer, dx, dy) {
+    return cap((dx * pointer.tailX + dy * pointer.tailY) * pointer.invLengthSquared);
+  }
+
+  function nearSweep(pointer, x, y) {
+    const dx = x - pointer.x, dy = y - pointer.y;
+    const u = sweepFraction(pointer, dx, dy);
+    return (dx - u * pointer.tailX) ** 2 + (dy - u * pointer.tailY) ** 2 < pointer.reach ** 2;
+  }
+
+  function advanceParticle(particle, restX, restY, band, clearance, pointer, elapsed, section) {
+    const steps = Math.ceil(elapsed * 120);
+    const dt = steps ? elapsed / steps : 0;
+    for (let i = 0; i < steps; i++) {
+      let ax = -38 * particle.dx, ay = -38 * particle.dy;
+      let drag = 8;
+      if (pointer) {
+        let dx = restX + particle.dx - pointer.x, dy = restY + particle.dy - pointer.y;
+        const u = sweepFraction(pointer, dx, dy);
+        dx -= u * pointer.tailX;
+        dy -= u * pointer.tailY;
+        const distance = Math.hypot(dx, dy);
+        if (distance < pointer.reach) {
+          const push = particle.force * pointer.strength * (1 - distance / pointer.reach) ** 2;
+          ax += push * (distance > .01 ? dx / distance : 1);
+          ay += push * (distance > .01 ? dy / distance : 0);
+          drag = 4.5;
+        }
+      }
+      particle.vx += (ax - drag * particle.vx) * dt;
+      particle.vy += (ay - drag * particle.vy) * dt;
+      particle.dx += particle.vx * dt;
+      particle.dy += particle.vy * dt;
+      collideWithWall(particle, restX, restY, band, clearance, section);
+    }
+  }
+
+  function drawParticleBands(g, grid, time, pointer) {
+    const {spacing, columns, rows} = grid;
+    const step = TAU / columns;
+    const travel = time * .15 / step;
+    const advance = Math.floor(travel);
+    const offset = (travel - advance) * step;
+    const elapsed = Math.min(.075, Math.max(0, time - grid.lastTime));
+    grid.lastTime = time;
+    const dots = particleColors.map(() => new Path2D());
+    const slices = particleBands.map(() => ({radius: 0, halfWidth: 0, depth: 0}));
+    const shifted = slices.map(() => ({}));
+    for (let col = 0; col < columns; col++) {
+      // Keep the same physical particle when the flowing column lattice wraps.
+      const materialCol = (col - advance % columns + columns) % columns;
+      const angle = col * step + offset;
+      const x = Math.cos(angle), y = Math.sin(angle);
+      for (let band = 0; band < slices.length; band++) bandSection(angle, band, slices[band]);
+
+      for (let band = 0; band < slices.length; band++) {
+        const slice = slices[band];
+        const depth = (slice.depth + 1) * .5;
+        const wave = .5 + .5 * Math.cos(2 * angle - time * .72 + particleBands[band].phase);
+        const rowGap = 2 * slice.halfWidth / (rows - 1);
+        for (let row = 0; row < rows; row++) {
+          const lane = 2 * row / (rows - 1) - 1;
+          const brightness = .13 + .53 * depth + .21 * wave + .13 * (1 - Math.abs(lane));
+          const shade = Math.round(brightness * (shades - 1));
+          const dotRadius = Math.min(spacing * (.21 + .065 * brightness), rowGap * .37);
+          // Leave room for the full dot even where the wall turns steeply.
+          const clearance = dotRadius * 1.6;
+          let radius = slice.radius + lane * (slice.halfWidth - clearance);
+          let px = radius * x, py = radius * y;
+          let sections = slices;
+          if (pointer || grid.moving.size) {
+            const id = (materialCol * slices.length + band) * rows + row;
+            let particle = grid.moving.get(id);
+            const nearby = pointer && nearSweep(pointer, px, py);
+            if (nearby && !particle) {
+              particle = {dx: 0, dy: 0, vx: 0, vy: 0, force: 5100 + (id * 137 % 1901)};
+              grid.moving.set(id, particle);
+            }
+            if (particle) {
+              advanceParticle(particle, px, py, band, clearance, pointer, elapsed, shifted[band]);
+              if (!nearby && Math.hypot(particle.dx, particle.dy) < .08 &&
+                  Math.hypot(particle.vx, particle.vy) < .4) {
+                grid.moving.delete(id);
+              } else {
+                px += particle.dx;
+                py += particle.dy;
+                radius = Math.hypot(px, py);
+                const movedAngle = Math.atan2(py, px);
+                for (let other = 0; other < slices.length; other++) bandSection(movedAngle, other, shifted[other]);
+                sections = shifted;
+              }
+            }
+          }
+          // Depth-test the displaced position so a dot cannot jump onto a crossing band.
+          if (sections.some(front => front.depth > sections[band].depth &&
+            Math.abs(radius - front.radius) < front.halfWidth + spacing * .26)) continue;
+          const path = dots[band * shades + shade];
+          path.moveTo(px + dotRadius, py);
+          path.arc(px, py, dotRadius, 0, TAU);
+        }
       }
     }
-    // Axial projection shifts neighboring panels into one another's angular bins.
-    // Sort all three tapes together to keep the crossing edges continuous.
-    panels.sort((x,y)=>x.z-y.z);
-    for(const {a,sweep,mid,band} of panels) {
-        const m=textiles[band];
-        const center=strand(mid,band,.5);
-        // A shadowed ribbon below the threads keeps dark passages legible on the black bed.
-        g.beginPath();
-        for(let i=0;i<=steps;i++){
-          const p=strand(a+sweep*i/steps,band,0);
-          if(i===0)g.moveTo(p.x,p.y); else g.lineTo(p.x,p.y);
-        }
-        for(let i=steps;i>=0;i--){
-          const p=strand(a+sweep*i/steps,band,1); g.lineTo(p.x,p.y);
-        }
-        g.closePath(); g.fillStyle=ink(m.dark,.88); g.fill();
-        for(let j=-3;j<lanes+3;j++){
-          const f=j/(lanes-1);
-          const flying=j<0||j>=lanes;
-          const actualLane=flying?(f<0?f*3.9:1+(f-1)*3.9):f;
-          const ridge=(.5+.5*Math.sin(j*2.39+.32))* .18;
-          const spec = Math.pow(.5 + .5*Math.cos(center.twist + (f-.5)*m.spread - .85
-            + .58*Math.cos(mid-.65)), 2.3);
-          const incidence = .5 + .5*Math.cos(mid*2+.7);
-          const causticLane=.48+.34*Math.sin(2*mid+m.phase)+.10*Math.sin(5*mid-.5*m.phase);
-          const caustic=Math.exp(-Math.pow((f-causticLane)/.13,2))
-              * (.45+.55*Math.pow(.5+.5*Math.cos(mid*2-.65),.8));
-          const edge=Math.max(0,1-Math.min(Math.abs(f),Math.abs(1-f))/.083);
-          const level=cap(.16+.43*spec+.15*incidence+ridge+.51*caustic+.25*edge+((j%9===0)?.10:0));
-          let col=mix(m.dark,m.mid,Math.min(level*1.56,1));
-          col=mix(col,m.glint,cap((level-.60)*2.55));
-          if(j%5===0&&!flying)col=mix(col,m.dark,.32);
-          g.beginPath();
-          for(let i=0;i<=steps;i++){
-            const p=strand(a+sweep*(i/steps),band,actualLane);
-            if(i===0)g.moveTo(p.x,p.y); else g.lineTo(p.x,p.y);
-          }
-          g.strokeStyle=ink(col,flying?(j%2===0?.55:.37):.73+level*.27);
-          g.lineWidth=flying?.88:j===0||j===lanes-1?1.75:j%7===0?1.35:.82;
-          g.stroke();
-        }
+    for (let i = 0; i < dots.length; i++) {
+      g.fillStyle = particleColors[i];
+      g.fill(dots[i]);
     }
   }
 
@@ -207,26 +298,6 @@ const drawAtlasRing = (() => {
     flare(g,point[0],point[1],94,focusColor,.15*intensity);
     g.restore();
   }
-  function glidingFibers(g,time,rotation){
-    g.save(); g.rotate(rotation); g.globalCompositeOperation="screen";
-    for(let i=0;i<9;i++) {
-      const band=i%3, lane=.09+(i%4)*.22;
-      const a=time*(.19+(i%3)*.035) + i*2.39996;
-      const wave=.62+.38*Math.cos(a*2.5-.7*i);
-      const color=textiles[band].glint;
-      for(let j=0;j<5;j++){
-        g.beginPath();
-        for(let k=0;k<=4;k++) {
-          const p=strand(a+(j+k/4)*.034,band,lane);
-          if(k===0)g.moveTo(p.x,p.y);else g.lineTo(p.x,p.y);
-        }
-        g.lineWidth=1.4;g.strokeStyle=ink(color,wave*(j+1)/9);g.stroke();
-      }
-      const h=strand(a+.17,band,lane);flare(g,h.x,h.y,4.7,color,.45*wave);
-    }
-    g.restore();
-  }
-
   function orbitLight(g, angle, direction, color, motion, time) {
     const hot=mix(color,[255,244,216],.69);
     const tail=.16+motion*.78, r=425;
@@ -307,10 +378,10 @@ const drawAtlasRing = (() => {
     const counts=state.counts||[];
     const key=counts.join("/");
     let surface=cache.get(canvas);
-    if(!surface||surface.pixels!==pixels||surface.key!==key){
+    if(!surface||surface.pixels!==pixels||surface.width!==width||surface.key!==key){
       canvas.width=canvas.height=pixels;
       const quality=Math.min(1440,pixels);
-      surface={pixels,key,base:plate(quality,housing),skin:plate(quality,braid),
+      surface={pixels,width,key,base:plate(quality,housing),grid:particleGrid(width),
         ticks:plate(quality,g=>scales(g,counts))};
       cache.set(canvas,surface);
     }
@@ -328,7 +399,7 @@ const drawAtlasRing = (() => {
     const color=mix(rgb(state.colors?.[from]),rgb(state.colors?.[focus]),movement);
     const impulse=Math.abs(delta)>0?Math.sin(Math.PI*change):0;
     const base=smooth(intro/.65), fabric=smooth((intro-.05)/.91), lock=smooth((intro-.11)/.89);
-    const drift=time*.118+.095*Math.sin(time*.52);
+    const drift=time*.055;
     g.globalAlpha=base;
     renderPlate(g,surface.base,.80+.20*base,-.48*(1-base));
     g.save();
@@ -338,8 +409,33 @@ const drawAtlasRing = (() => {
     }
     g.globalAlpha=cap(fabric*2.9);
     const spin=drift-.76*(1-fabric);
-    renderPlate(g,surface.skin,.85+.15*fabric,spin);
-    if(fabric>.63)glidingFibers(g,time,spin);
+    g.rotate(spin);
+    const bandScale = .85 + .15 * fabric;
+    g.scale(bandScale, bandScale);
+    let pointer = null;
+    if (state.pointer && !state.reduced) {
+      const units = 1000 / (width * bandScale);
+      const x = (state.pointer.x - box.left - box.width / 2) * units;
+      const y = (state.pointer.y - box.top - box.height / 2) * units;
+      const c = Math.cos(spin), s = Math.sin(spin);
+      const sample = state.pointer;
+      const age = Math.max(0, performance.now() - sample.stamp);
+      const boost = smooth(sample.speed * Math.exp(-age / 110) / 1500);
+      const tailScale = Math.exp(-age / 75) * units;
+      const dx = (sample.tailX - sample.x) * tailScale, dy = (sample.tailY - sample.y) * tailScale;
+      const tailX = dx * c + dy * s, tailY = dy * c - dx * s;
+      const lengthSquared = tailX * tailX + tailY * tailY;
+      const fade = sample.leaving ? Math.max(0, 1 - age / 120) : 1;
+      if (fade > 0) {
+        pointer = {
+          x: x * c + y * s, y: y * c - x * s, tailX, tailY,
+          invLengthSquared: lengthSquared > .001 ? 1 / lengthSquared : 0,
+          reach: 118 + 68 * boost, strength: (.8 + 6.4 * boost) * fade
+        };
+      }
+    }
+    if (state.reduced) surface.grid.moving.clear();
+    if (fabric > 0) drawParticleBands(g,surface.grid,time,pointer);
     g.restore();
     g.globalAlpha=lock;
     renderPlate(g,surface.ticks,1+.12*(1-lock),.52*(1-lock));
@@ -560,6 +656,36 @@ const atlasSpecimen = (() => {
     let previous = 0, target = 0, shown = -1, changedAt = -travel;
     let nextAt = introDuration+dwell;
 
+    let pointer = null;
+    function trackPointer(event) {
+      if (event.pointerType !== 'mouse' || reduced.matches) return;
+      const x = event.clientX, y = event.clientY, stamp = event.timeStamp;
+      if (!pointer || pointer.leaving) {
+        pointer = {x, y, stamp, tailX: x, tailY: y, speed: 0, leaving: false};
+        return;
+      }
+      const dt = Math.max(1, stamp - pointer.stamp);
+      const dx = x - pointer.x, dy = y - pointer.y;
+      // Filter pixels per second, independently of how often the mouse sends events.
+      const weight = -Math.expm1(-dt / 35);
+      const measured = Math.min(3200, Math.hypot(dx, dy) * 1000 / dt);
+      pointer.speed += (measured - pointer.speed) * weight;
+      const tailWeight = -Math.expm1(-dt / 55);
+      pointer.tailX += (pointer.x - pointer.tailX) * tailWeight;
+      pointer.tailY += (pointer.y - pointer.tailY) * tailWeight;
+      pointer.x = x;
+      pointer.y = y;
+      pointer.stamp = stamp;
+    }
+    function releasePointer() { pointer = null; }
+    dial.addEventListener('pointerenter', trackPointer);
+    dial.addEventListener('pointermove', trackPointer);
+    dial.addEventListener('pointerleave', event => {
+      if (pointer && event.pointerType === 'mouse') pointer.leaving = true;
+    });
+    dial.addEventListener('pointercancel', releasePointer);
+    window.addEventListener('blur', releasePointer);
+
     const stations = families.map((family,index) => {
       const angle = forSlot(index)*Math.PI/4 - Math.PI/2;
       const station = document.createElement('button');
@@ -617,7 +743,7 @@ const atlasSpecimen = (() => {
       dial.style.setProperty('--core-in',String(soften((intro-.15)/.55)));
       dial.style.setProperty('--station-in',String(soften((intro-.30)/.65)));
       const landing = target===previous?(time-introDuration+.1)/.84:(time-changedAt-travel+.12)/.84;
-      drawAtlasRing(canvas,{time,intro,focus:forSlot(target),from:forSlot(previous),transition:phase,landing,colors,counts,reduced:still});
+      drawAtlasRing(canvas,{time,intro,focus:forSlot(target),from:forSlot(previous),transition:phase,landing,colors,counts,reduced:still,pointer});
     }
     function tick(stamp) {
       frame = 0;
@@ -642,7 +768,10 @@ const atlasSpecimen = (() => {
     function schedule() {
       cancelAnimationFrame(frame);
       lastStamp = null;
-      if(!canRender()) return;
+      if (!canRender()) {
+        releasePointer();
+        return;
+      }
       draw();
       if(!reduced.matches) frame = requestAnimationFrame(tick);
     }
@@ -661,6 +790,7 @@ const atlasSpecimen = (() => {
     new ResizeObserver(() => { if(canRender()) draw(); }).observe(dial);
     document.addEventListener('visibilitychange',schedule);
     reduced.addEventListener('change',() => {
+      releasePointer();
       time = Math.max(time,introDuration);
       schedule();
     });

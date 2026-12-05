@@ -148,7 +148,7 @@ html { scroll-padding-top: calc(var(--chapter-block) + .5rem) }
 .hero-dek {
   max-width: 76ch;
   margin-top: clamp(.55rem,1.35vh,1.15rem);
-  font: 400 clamp(.99rem,1.22vw,1.25rem)/1.5 var(--body);
+  font: 400 clamp(.99rem,1.22vw,1.25rem)/1.5 "Noto Sans", var(--body);
   color: #c5d3d9;
   text-wrap: pretty;
 }
@@ -198,6 +198,7 @@ html { scroll-padding-top: calc(var(--chapter-block) + .5rem) }
   color: var(--mist);
   font: .78rem/1.45 var(--body);
 }
+.cover-authors :is(.author-list, .affils, .author-note, sup) { font-family: "Noto Sans", var(--body) }
 .cover-authors .author-note span { white-space: nowrap }
 
 .resources-footer { border-top: 1px solid var(--hair) }
@@ -261,10 +262,11 @@ a.directory-row:is(:hover, :focus-visible) .directory-copy strong,
   border-radius: .55rem;
   background: var(--night-plate);
   color: var(--frost);
-  font: .875rem/1.7 var(--mono);
+  font: .875rem/1.7 "Noto Sans", var(--body);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.citation-panel pre > code { font-family: inherit }
 .directory-end { border-top: 1px solid var(--hair); padding-top: clamp(1.5rem, 3vw, 3rem); text-align: center }
 .directory-end a { border-radius: 2rem; padding-inline: 1.35rem }
 .citation-copy:is(:hover, :focus-visible), .directory-end a:is(:hover, :focus-visible) { color: var(--ark-signal); border-color: currentColor }

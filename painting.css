@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("assets/space-grotesk-roman-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 .cover-painting {
   position: relative;
   isolation: isolate;
@@ -40,7 +48,7 @@
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
-  font-family: var(--body, Inter, "Segoe UI", sans-serif);
+  font-family: "Space Grotesk", var(--body);
   font-size: clamp(10px, 2.45cqi, 18px);
   line-height: 1.1;
   letter-spacing: -.025em;
